@@ -19,7 +19,38 @@ const state = {
   savedFor: "", // the uid, "guest" or ""
   saveError: "",
   registrationError: "",
+  adminDevice: "", // admin app only: "saved" or "failed: …"
 };
+
+// The Amman Admin app starts on /admin (the customer app never opens that page), so a native
+// app that started there is the admin app. Remembered for later launches.
+const ADMIN_APP_KEY = "amman-admin-app";
+export function isAdminApp() {
+  if (!Capacitor.isNativePlatform()) return false;
+  try {
+    if (window.location.pathname.replace(/\/+$/, "") === "/admin") localStorage.setItem(ADMIN_APP_KEY, "1");
+    return localStorage.getItem(ADMIN_APP_KEY) === "1";
+  } catch {
+    return window.location.pathname.replace(/\/+$/, "") === "/admin";
+  }
+}
+isAdminApp();
+
+// In the admin app, every phone that allowed notifications gets booking and order alerts,
+// signed in or not. The server stores it (no customer details go to phones that are not signed in).
+async function registerAdminAppDevice(token) {
+  try {
+    const response = await fetch("/api/register-admin-device", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    });
+    const data = await response.json().catch(() => ({}));
+    state.adminDevice = response.ok ? "saved" : `failed: ${data.error || response.status}`;
+  } catch (error) {
+    state.adminDevice = `failed: ${error.message}`;
+  }
+}
 
 function tokenDocId(token) {
   return encodeURIComponent(token);
@@ -123,6 +154,12 @@ async function registerNativePushNotifications(uid, handlers, ask) {
     PushNotifications.addListener("registration", ({ value }) => {
       state.registered = true;
       state.registrationError = "";
+      state.token = value;
+      if (isAdminApp()) {
+        // Booking and order alerts for this phone straight away; full details once the admin signs in.
+        registerAdminAppDevice(value);
+        if (!uid) return; // not signed in: no visitor (offer) subscription for the studio's phone
+      }
       saveDeviceToken(uid, value, "android").catch((error) => console.error("Could not save the device for notifications:", error));
     }),
     PushNotifications.addListener("registrationError", (error) => {
@@ -196,6 +233,8 @@ export async function getPushDiagnostics() {
     registrationError: state.registrationError,
     tokenPreview: state.token ? `…${state.token.slice(-6)}` : "",
     savedFor: state.savedFor,
+    adminApp: isAdminApp(),
+    adminDevice: state.adminDevice,
     saveError: state.saveError,
     channel,
   };

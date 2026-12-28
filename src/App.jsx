@@ -3,7 +3,7 @@ import { BackCircleIcon } from "./components/Icons";
 import { getIdTokenResult, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { addDoc, arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, setDoc } from "firebase/firestore";
 import { auth, db } from "./firebase";
-import { askNotificationPermission, getPushDiagnostics, notifyAdminDevices, notificationPermission, registerWebPushNotifications, sendAdminTestNotification, unlinkDeviceToken } from "./data/pushNotifications";
+import { askNotificationPermission, getPushDiagnostics, isAdminApp, notifyAdminDevices, notificationPermission, registerWebPushNotifications, sendAdminTestNotification, unlinkDeviceToken } from "./data/pushNotifications";
 import { Capacitor } from "@capacitor/core";
 import { googleErrorMessage, hasGoogleProvider, isGoogleCancel, linkGoogleToCurrentUser, signInWithGoogle as firebaseSignInWithGoogle } from "./data/googleAuth";
 
@@ -409,7 +409,8 @@ export default function App() {
     // sign-in and claim are verified; until then the device registers as a guest.
     const pushUid = authenticatedUid === ADMIN_UID ? (adminUser?.uid === ADMIN_UID ? ADMIN_UID : null) : authenticatedUid || null;
     const registration = registerWebPushNotifications(pushUid, handlers, {
-      ask: Capacitor.isNativePlatform() && Boolean(pushUid),
+      // The admin app asks on launch, so booking alerts work as soon as "Allow" is tapped.
+      ask: Capacitor.isNativePlatform() && (Boolean(pushUid) || isAdminApp()),
     });
 
     registration

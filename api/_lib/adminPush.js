@@ -52,27 +52,15 @@ async function adminIsVerified() {
   return admin.customClaims?.admin === true && !admin.disabled;
 }
 
-async function adminTokens() {
-  const snapshot = await getFirestore(adminApp()).collection("users").doc(ADMIN_UID).collection("deviceTokens").get();
+async function tokensIn(query) {
+  const snapshot = await query.get();
   return snapshot.docs
     .map((tokenDoc) => ({ token: tokenDoc.get("token"), ref: tokenDoc.ref }))
     .filter(({ token }) => typeof token === "string" && token.length > 0);
 }
 
-// Sends to every registered admin device. Returns counts and FCM error codes, never tokens.
-export async function sendToAdmin(title, body, data = {}, tag = "") {
-  const summary = { deviceCount: 0, successCount: 0, failureCount: 0, removedTokens: 0, errors: [] };
-  if (!(await adminIsVerified())) {
-    summary.errors.push("admin-claim-missing");
-    return summary;
-  }
-  const devices = await adminTokens();
-  summary.deviceCount = devices.length;
-  if (devices.length === 0) {
-    summary.errors.push("no-registered-devices");
-    return summary;
-  }
-
+async function sendBatch(devices, title, body, data, tag, summary) {
+  if (devices.length === 0) return;
   const stringData = Object.fromEntries(
     Object.entries({ route: "admin", ...data, title, body }).map(([key, value]) => [key, String(value ?? "")])
   );
@@ -96,19 +84,41 @@ export async function sendToAdmin(title, body, data = {}, tag = "") {
     },
     webpush: { headers: { Urgency: "high" }, notification: { icon: "/assets/logo-mark.png", ...(tag ? { tag } : {}) } },
   });
-
-  summary.successCount = result.successCount;
-  summary.failureCount = result.failureCount;
+  summary.successCount += result.successCount;
+  summary.failureCount += result.failureCount;
   const deletes = [];
   result.responses.forEach((response, index) => {
     if (response.success) return;
     const code = response.error?.code || "unknown";
     if (!summary.errors.includes(code)) summary.errors.push(code);
     if (DEAD_TOKEN_ERRORS.has(code)) deletes.push(devices[index].ref.delete());
-    else console.error("FCM send failed", { device: devices[index].ref.id.slice(-8), code });
   });
   await Promise.all(deletes);
-  summary.removedTokens = deletes.length;
+  summary.removedTokens += deletes.length;
+}
+
+// Sends an alert to the studio's phones:
+// - phones signed in to the verified admin account get the full message (customer name, date);
+// - phones that only tapped "Allow" in the Amman Admin app get `brief` (no customer details).
+// A phone in both lists gets the full message once. Returns counts and FCM error codes, never tokens.
+export async function sendToAdmin(title, body, data = {}, tag = "", brief = null) {
+  const summary = { deviceCount: 0, successCount: 0, failureCount: 0, removedTokens: 0, errors: [] };
+  const db = getFirestore(adminApp());
+  const verified = await adminIsVerified();
+  if (!verified) summary.errors.push("admin-claim-missing");
+
+  const signedIn = verified ? await tokensIn(db.collection("users").doc(ADMIN_UID).collection("deviceTokens")) : [];
+  const seen = new Set(signedIn.map(({ token }) => token));
+  const appOnly = (await tokensIn(db.collection("adminDevices"))).filter(({ token }) => !seen.has(token) && seen.add(token));
+
+  summary.deviceCount = signedIn.length + appOnly.length;
+  if (summary.deviceCount === 0) {
+    summary.errors.push("no-registered-devices");
+  } else {
+    await sendBatch(signedIn, title, body, data, tag, summary);
+    await sendBatch(appOnly, brief?.title || title, brief?.body || body, data, tag, summary);
+  }
+  console.log("Admin push result", { kind: data.kind || "", signedInDevices: signedIn.length, appDevices: appOnly.length, ...summary });
   return summary;
 }
 

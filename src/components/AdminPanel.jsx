@@ -261,7 +261,8 @@ function NotificationSettings({ onGetStatus, onAllow, onTest }) {
     ["Device", ["ok", status.platform]],
     ["Notification permission", PERMISSION_TEXT[status.permission] || ["warn", status.permission]],
     ["FCM registration", status.registered ? ["ok", `Registered (token ${status.tokenPreview})`] : status.registrationError ? ["bad", `Failed: ${status.registrationError}`] : ["warn", "Not registered yet"]],
-    ["Token saved for admin alerts", status.savedFor && status.savedFor !== "guest" ? ["ok", "Saved to the admin account"] : status.saveError ? ["bad", `Could not save: ${status.saveError}`] : status.savedFor === "guest" ? ["warn", "Saved as a visitor only — sign in as admin"] : ["warn", "Not saved yet"]],
+    ...(status.adminApp ? [["Booking & order alerts on this phone", status.adminDevice === "saved" ? ["ok", "On — this phone gets every new booking and order"] : status.adminDevice ? ["bad", `Could not register: ${status.adminDevice.replace(/^failed: /, "")}`] : ["warn", "Not registered yet — tap Allow notifications"]]] : []),
+    ["Full details in alerts (signed in)", status.savedFor && status.savedFor !== "guest" ? ["ok", "Saved to the admin account"] : status.saveError ? ["bad", `Could not save: ${status.saveError}`] : status.savedFor === "guest" ? ["warn", "Saved as a visitor only — sign in as admin"] : ["warn", "Not saved yet"]],
     ["Notification channel", CHANNEL_TEXT[status.channel] || ["warn", status.channel]],
   ] : [];
 

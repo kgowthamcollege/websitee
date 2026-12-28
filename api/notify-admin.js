@@ -32,6 +32,7 @@ async function buildMessage(kind, id) {
         ? `Order #${id}: ${name} paid ${total} online. Tap to view order details.`
         : `Order #${id} has been placed successfully${total ? ` (${total}, ${order.method || "order"})` : ""}. Tap to view order details.`,
       data: { kind: paid ? "payment" : "order", adminOrderId: id },
+      brief: { title: paid ? "💳 Payment Received — New Order" : "🛍️ New Order Received", body: "A new order has arrived. Tap to view order details." },
     };
   }
 
@@ -47,6 +48,9 @@ async function buildMessage(kind, id) {
         ? `${name} requested a studio booking${inquiry.bookingDate ? ` for ${inquiry.bookingDate}` : ""}${inquiry.product ? ` (${inquiry.product})` : ""}. Tap to view booking details.`
         : `${name} asked about ${inquiry.product || inquiry.type || "your services"}. Tap to view the enquiry.`,
       data: { kind: isBooking ? "booking" : "enquiry", adminInquiryId: id },
+      brief: isBooking
+        ? { title: "📅 New Booking Request", body: "A new booking request has arrived. Tap to view booking details." }
+        : { title: "💬 New Customer Enquiry", body: "A new enquiry has arrived. Tap to view it." },
     };
   }
 
@@ -59,6 +63,7 @@ async function buildMessage(kind, id) {
       title: "❌ Order Cancelled",
       body: `Order #${id}${items ? ` (${items})` : ""} was cancelled by the customer.`,
       data: { kind: "order-cancelled", adminOrderId: id },
+      brief: { title: "❌ Order Cancelled", body: "A customer cancelled an order. Tap to view." },
     };
   }
 
@@ -70,6 +75,7 @@ async function buildMessage(kind, id) {
       title: "❌ Booking Cancelled",
       body: `${inquiry.name || "A customer"} cancelled their ${(inquiry.type || "booking").toLowerCase()} request${inquiry.bookingDate ? ` for ${inquiry.bookingDate}` : ""}.`,
       data: { kind: "booking-cancelled", adminInquiryId: id },
+      brief: { title: "❌ Booking Cancelled", body: "A customer cancelled a booking. Tap to view." },
     };
   }
 
@@ -113,8 +119,7 @@ export default async function handler(req, res) {
     if (!(await claimEvent(message.key))) return res.status(200).json({ sent: false, reason: "already-sent" });
 
     try {
-      const result = await sendToAdmin(message.title, message.body, message.data, message.key);
-      console.log("Admin notification", { key: message.key, ...result });
+      const result = await sendToAdmin(message.title, message.body, message.data, message.key, message.brief);
       return res.status(200).json({ sent: result.successCount > 0, deviceCount: result.deviceCount, errors: result.errors });
     } catch (error) {
       await releaseEvent(message.key); // let a retry try again
