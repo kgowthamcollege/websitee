@@ -1,0 +1,4130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMMAN STUDIOS | Contemporary Fine-Art & Commercial Photography</title>
+  <meta name="description" content="Award-winning contemporary photography studio specializing in luminous weddings, editorial portraits, high-fashion campaigns, and cinematic commercial visual storytelling.">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='favG' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%236366f1'/><stop offset='50%25' stop-color='%23ec4899'/><stop offset='100%25' stop-color='%23f59e0b'/></linearGradient></defs><circle cx='50' cy='50' r='45' fill='white' stroke='url(%23favG)' stroke-width='6'/><circle cx='50' cy='50' r='22' fill='none' stroke='url(%23favG)' stroke-width='4'/><circle cx='50' cy='50' r='10' fill='url(%23favG)'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & SYSTEM VARIABLES (LIGHT & GRADIENT COLORFUL THEME)
+       ========================================================================== */
+    :root {
+      /* Base Surface Colors - Clean, Crisp, Luminous Light Palette */
+      --bg-page: #f8fafc;
+      --bg-body: #fbfcfe;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --bg-glass-elevated: rgba(255, 255, 255, 0.92);
+      --bg-blur: 16px;
+
+      /* High-contrast Professional Slate Typography */
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --text-light: #ffffff;
+
+      /* Colorful Signature Gradients */
+      --grad-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      --grad-sunset: linear-gradient(135deg, #f43f5e 0%, #fb923c 50%, #facc15 100%);
+      --grad-ocean: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #6366f1 100%);
+      --grad-emerald: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%);
+      --grad-berry: linear-gradient(135deg, #ec4899 0%, #d946ef 50%, #8b5cf6 100%);
+      --grad-gold: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f43f5e 100%);
+      --grad-rainbow: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #f43f5e, #fb923c, #10b981, #06b6d4, #6366f1);
+
+      /* Solid Color Accents */
+      --color-indigo: #6366f1;
+      --color-pink: #ec4899;
+      --color-purple: #8b5cf6;
+      --color-amber: #f59e0b;
+      --color-cyan: #06b6d4;
+      --color-emerald: #10b981;
+
+      /* Borders & Outlines */
+      --border-subtle: rgba(226, 232, 240, 0.9);
+      --border-glass: rgba(255, 255, 255, 0.85);
+      --border-color-glow: rgba(99, 102, 241, 0.25);
+      --border-radius-sm: 8px;
+      --border-radius-md: 14px;
+      --border-radius-lg: 22px;
+      --border-radius-xl: 32px;
+      --border-radius-pill: 9999px;
+
+      /* Soft Colorful Atmospheric Shadows */
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(99, 102, 241, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -12px rgba(124, 58, 237, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
+      --shadow-xl: 0 25px 60px -15px rgba(236, 72, 153, 0.18), 0 12px 24px -6px rgba(15, 23, 42, 0.06);
+      --shadow-glow: 0 0 35px rgba(168, 85, 247, 0.28);
+
+      /* Fonts */
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Transitions */
+      --trans-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      --trans-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --trans-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Optional Soft Amber Sunset Palette Theme */
+    body[data-palette="sunset"] {
+      --grad-primary: linear-gradient(135deg, #f43f5e 0%, #fb923c 50%, #facc15 100%);
+      --shadow-glow: 0 0 35px rgba(251, 146, 60, 0.3);
+    }
+    body[data-palette="ocean"] {
+      --grad-primary: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #6366f1 100%);
+      --shadow-glow: 0 0 35px rgba(6, 182, 212, 0.3);
+    }
+    body[data-palette="berry"] {
+      --grad-primary: linear-gradient(135deg, #ec4899 0%, #d946ef 50%, #8b5cf6 100%);
+      --shadow-glow: 0 0 35px rgba(236, 72, 153, 0.3);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       VIBRANT AMBIENT BACKGROUND GLOW BLOBS (LIGHT THEME MESH)
+       ========================================================================== */
+    .ambient-glow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.65;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      will-change: transform;
+      animation: floatBlob 22s infinite alternate ease-in-out;
+    }
+
+    .blob-1 {
+      top: -10%;
+      left: 15%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(168, 85, 247, 0.12) 60%, transparent 80%);
+      animation-duration: 25s;
+    }
+
+    .blob-2 {
+      top: 25%;
+      right: -8%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, rgba(251, 146, 60, 0.12) 60%, transparent 80%);
+      animation-duration: 28s;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      bottom: 10%;
+      left: -5%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(99, 102, 241, 0.1) 60%, transparent 80%);
+      animation-duration: 30s;
+      animation-delay: -10s;
+    }
+
+    .blob-4 {
+      bottom: -15%;
+      right: 20%;
+      width: 580px;
+      height: 580px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(236, 72, 153, 0.12) 60%, transparent 80%);
+      animation-duration: 32s;
+      animation-delay: -15s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, 40px) scale(1.08); }
+      100% { transform: translate(-40px, 60px) scale(0.94); }
+    }
+
+    /* Rainbow Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--grad-rainbow);
+      background-size: 300% 100%;
+      animation: rainbowShift 6s linear infinite;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* Container Utility */
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1.25rem, 4vw, 2.75rem);
+      padding-right: clamp(1.25rem, 4vw, 2.75rem);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Typography & Utilities */
+    .font-display { font-family: var(--font-display); }
+    .font-sans { font-family: var(--font-sans); }
+    .font-mono { font-family: var(--font-mono); }
+
+    /* Gradient Text Effects */
+    .grad-text {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .grad-text-sunset {
+      background: var(--grad-sunset);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .grad-text-ocean {
+      background: var(--grad-ocean);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    /* Section Spacing */
+    .section-padding {
+      padding-top: clamp(4rem, 8vw, 7.5rem);
+      padding-bottom: clamp(4rem, 8vw, 7.5rem);
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto clamp(2.5rem, 5vw, 4.5rem) auto;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--border-radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.08);
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--grad-primary);
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    /* Gradient Border Card Trick */
+    .grad-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-lg);
+      position: relative;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      transition: all var(--trans-smooth);
+    }
+
+    .grad-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    .grad-card-glow {
+      position: relative;
+      background: #ffffff;
+      border-radius: var(--border-radius-lg);
+      padding: 1px;
+      background-clip: padding-box;
+    }
+
+    .grad-card-glow::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: var(--grad-primary);
+      z-index: -1;
+      opacity: 0.35;
+      transition: opacity var(--trans-smooth);
+    }
+
+    .grad-card-glow:hover::before {
+      opacity: 1;
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1.85rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--border-radius-pill);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all var(--trans-smooth);
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+
+    .btn-gradient {
+      background: var(--grad-primary);
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4), 0 6px 12px -3px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-gradient::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: left 0.75s ease;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 15px 35px -5px rgba(168, 85, 247, 0.55), 0 8px 18px -3px rgba(236, 72, 153, 0.4);
+      color: #ffffff;
+    }
+
+    .btn-gradient:hover::after {
+      left: 100%;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-indigo);
+      color: var(--color-indigo);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* ==========================================================================
+       TOP ANNOUNCEMENT BAR & NAVIGATION
+       ========================================================================== */
+    .announcement-bar {
+      background: var(--grad-rainbow);
+      background-size: 250% 100%;
+      animation: rainbowShift 12s linear infinite;
+      color: #ffffff;
+      padding: 0.55rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      position: relative;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .announcement-bar a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+
+    .announcement-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      position: absolute;
+      right: 1.25rem;
+      opacity: 0.85;
+      transition: opacity var(--trans-fast);
+    }
+    .announcement-close:hover { opacity: 1; }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(var(--bg-blur));
+      -webkit-backdrop-filter: blur(var(--bg-blur));
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all var(--trans-smooth);
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      border-bottom-color: rgba(226, 232, 240, 0.8);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-aperture-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+      transition: transform var(--trans-bounce);
+    }
+
+    .brand-logo:hover .logo-aperture-icon {
+      transform: rotate(45deg) scale(1.05);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    .brand-tagline {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-indigo);
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.8rem;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--trans-fast);
+      position: relative;
+      padding: 0.4rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--grad-primary);
+      border-radius: 2px;
+      transition: width var(--trans-smooth);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-main);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Nav Action Group */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Color Theme Palette Selector */
+    .palette-dropdown {
+      position: relative;
+    }
+
+    .palette-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--border-radius-pill);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--trans-fast);
+    }
+
+    .palette-btn:hover {
+      border-color: var(--color-indigo);
+    }
+
+    .palette-menu {
+      position: absolute;
+      top: 120%;
+      right: 0;
+      background: #ffffff;
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem;
+      min-width: 170px;
+      display: none;
+      flex-direction: column;
+      gap: 0.3rem;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+    }
+
+    .palette-menu.show {
+      display: flex;
+      animation: fadeInDown 0.2s ease-out forwards;
+    }
+
+    .palette-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background var(--trans-fast);
+    }
+
+    .palette-option:hover {
+      background: var(--bg-card-subtle);
+    }
+
+    .palette-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    /* Mobile Hamburger */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 82%;
+      max-width: 360px;
+      height: 100vh;
+      background: #ffffff;
+      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
+      z-index: 2000;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: right var(--trans-smooth);
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--trans-smooth);
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1rem;
+    }
+
+    .mobile-drawer .nav-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .mobile-drawer .nav-link {
+      font-size: 1.15rem;
+    }
+
+    /* ==========================================================================
+       HERO SECTION - LIGHT & COLORFUL EDITORIAL SPLENDOR
+       ========================================================================== */
+    .hero-section {
+      padding-top: clamp(3rem, 6vw, 5.5rem);
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(2.75rem, 5.2vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.4rem;
+      color: var(--text-main);
+    }
+
+    .hero-desc {
+      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 2.2rem;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .hero-stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hero Visual Interactive Composition */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card-stack {
+      position: relative;
+      height: 520px;
+      perspective: 1200px;
+    }
+
+    .hero-main-card {
+      position: absolute;
+      top: 0;
+      left: 8%;
+      width: 78%;
+      height: 480px;
+      border-radius: var(--border-radius-xl);
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(99, 102, 241, 0.3), 0 15px 30px -10px rgba(15, 23, 42, 0.1);
+      border: 4px solid #ffffff;
+      transform: rotate(-2deg);
+      transition: all var(--trans-smooth);
+      background: #f1f5f9;
+    }
+
+    .hero-main-card:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 40px 70px -15px rgba(168, 85, 247, 0.4);
+    }
+
+    .hero-main-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s ease;
+    }
+
+    .hero-main-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Floating Sub-card 1 */
+    .hero-subcard-1 {
+      position: absolute;
+      bottom: 20px;
+      left: -5%;
+      width: 220px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--border-radius-md);
+      padding: 0.85rem;
+      box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.12), 0 0 20px rgba(236, 72, 153, 0.15);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      animation: floatBadge 6s ease-in-out infinite alternate;
+    }
+
+    .hero-subcard-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .hero-subcard-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-subcard-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-subcard-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hero-subcard-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--color-indigo);
+      font-weight: 600;
+    }
+
+    /* Floating Sub-card 2 (EXIF Badge) */
+    .hero-exif-badge {
+      position: absolute;
+      top: 35px;
+      right: 0%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: var(--border-radius-md);
+      padding: 0.85rem 1.15rem;
+      box-shadow: 0 15px 35px -5px rgba(99, 102, 241, 0.2);
+      z-index: 5;
+      animation: floatBadge 7s ease-in-out infinite alternate-reverse;
+    }
+
+    .hero-exif-badge-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-exif-specs {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .hero-exif-specs span {
+      background: var(--bg-card-subtle);
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    @keyframes floatBadge {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-14px); }
+    }
+
+    /* ==========================================================================
+       CATEGORY HIGHLIGHTS / PILL FILTERS BAR
+       ========================================================================== */
+    .filter-section {
+      padding-top: 1.5rem;
+      padding-bottom: 2rem;
+      position: sticky;
+      top: 78px;
+      background: rgba(251, 252, 254, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 900;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.3rem;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--text-muted);
+      padding: 0.55rem 1.25rem;
+      border-radius: var(--border-radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--trans-fast);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--color-indigo);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .filter-pill.active {
+      background: var(--grad-primary);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+
+    .filter-counter {
+      font-size: 0.72rem;
+      background: rgba(0, 0, 0, 0.08);
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+    }
+    .filter-pill.active .filter-counter {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .gallery-view-options {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 0.5rem 1rem 0.5rem 2.2rem;
+      border-radius: var(--border-radius-pill);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      background: #ffffff;
+      color: var(--text-main);
+      width: 190px;
+      transition: all var(--trans-fast);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--color-indigo);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      width: 230px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* ==========================================================================
+       PORTFOLIO MASONRY GRID
+       ========================================================================== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .photo-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      transition: all var(--trans-smooth);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .photo-media-wrapper {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .photo-media-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-card:hover .photo-media-wrapper img {
+      transform: scale(1.07);
+    }
+
+    /* Colorful gradient shimmer overlay on hover */
+    .photo-hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.6) 80%, rgba(15, 23, 42, 0.9) 100%);
+      opacity: 0;
+      transition: opacity var(--trans-smooth);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      z-index: 2;
+    }
+
+    .photo-card:hover .photo-hover-overlay {
+      opacity: 1;
+    }
+
+    .photo-overlay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-badge-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--border-radius-pill);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .tag-weddings { background: var(--grad-sunset); }
+    .tag-portraits { background: var(--grad-berry); }
+    .tag-fashion { background: var(--grad-primary); }
+    .tag-nature { background: var(--grad-emerald); }
+    .tag-commercial { background: var(--grad-ocean); }
+
+    .photo-like-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all var(--trans-fast);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .photo-like-btn:hover {
+      background: #f43f5e;
+      color: #ffffff;
+      transform: scale(1.15);
+    }
+
+    .photo-like-btn.liked {
+      background: #f43f5e;
+      color: #ffffff;
+    }
+
+    .photo-overlay-bottom {
+      color: #ffffff;
+    }
+
+    .photo-overlay-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .photo-overlay-desc {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .photo-overlay-specs {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .photo-info-bar {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .photo-meta-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .photo-meta-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .photo-inspect-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-indigo);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap var(--trans-fast);
+    }
+
+    .photo-card:hover .photo-inspect-pill {
+      gap: 0.65rem;
+      color: var(--color-pink);
+    }
+
+    /* ==========================================================================
+       BEFORE / AFTER RETOUCHING INTERACTIVE STUDIO
+       ========================================================================== */
+    .comparison-section {
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.8) 0%, rgba(241, 245, 249, 0.6) 100%);
+    }
+
+    .comparison-card {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: var(--border-radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      padding: clamp(1.5rem, 3.5vw, 3rem);
+    }
+
+    .comparison-presets-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .preset-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: var(--border-radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--trans-fast);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--color-indigo);
+      color: var(--text-main);
+    }
+
+    .preset-btn.active {
+      background: var(--grad-primary);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    }
+
+    .compare-container {
+      position: relative;
+      width: 100%;
+      height: clamp(340px, 55vw, 560px);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      user-select: none;
+      box-shadow: var(--shadow-md);
+      background: #000;
+    }
+
+    .compare-img-after,
+    .compare-img-before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .compare-img-before-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .compare-img-before-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      filter: contrast(0.85) brightness(1.08) saturate(0.7) sepia(0.12); /* Simulates raw flat sensor capture */
+    }
+
+    .compare-img-after {
+      filter: contrast(1.14) saturate(1.22) brightness(1.03); /* Signature master color grade */
+    }
+
+    .compare-slider-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      bottom: 0;
+      width: 4px;
+      background: #ffffff;
+      cursor: ew-resize;
+      z-index: 10;
+      box-shadow: 0 0 16px rgba(0, 0, 0, 0.4);
+      transform: translateX(-50%);
+    }
+
+    .handle-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 46px;
+      height: 46px;
+      background: var(--grad-primary);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge-raw, .badge-graded {
+      position: absolute;
+      top: 1.25rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--border-radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      z-index: 5;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .badge-raw {
+      left: 1.25rem;
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .badge-graded {
+      right: 1.25rem;
+      background: var(--grad-primary);
+      color: #ffffff;
+    }
+
+    .comparison-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .comp-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .comp-feature-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--color-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .comp-feature h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .comp-feature p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       SIGNATURE SERVICES & PACKAGES
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-xl);
+      border: 1px solid var(--border-subtle);
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      box-shadow: var(--shadow-md);
+      transition: all var(--trans-smooth);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--card-gradient, var(--grad-primary));
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(99, 102, 241, 0.25);
+    }
+
+    .service-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--card-gradient, var(--grad-primary));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .service-deliverables {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .service-deliverables li {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .service-deliverables li i {
+      color: var(--color-emerald);
+      font-size: 0.85rem;
+    }
+
+    .service-pricing-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .service-price-tag {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .service-price-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       THE CREATIVE WORKFLOW TIMELINE
+       ========================================================================== */
+    .timeline-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      position: relative;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 992px) {
+      .timeline-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .timeline-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline-step {
+      background: #ffffff;
+      border-radius: var(--border-radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: all var(--trans-smooth);
+    }
+
+    .timeline-step:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .timeline-num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 1rem;
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .timeline-step h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       GEAR & CAMERABAG INTERACTIVE SHOWCASE
+       ========================================================================== */
+    .gear-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gear-card {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--border-radius-md);
+      padding: 1.5rem;
+      transition: all var(--trans-fast);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .gear-card:hover {
+      background: #ffffff;
+      border-color: var(--color-indigo);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .gear-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--grad-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .gear-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .gear-role {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-indigo);
+      margin-bottom: 0.35rem;
+    }
+
+    .gear-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       VIP CLIENT GALLERY ACCESS DEMO (INNOVATIVE FEATURE)
+       ========================================================================== */
+    .client-portal-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%);
+      border: 2px solid rgba(99, 102, 241, 0.2);
+      border-radius: var(--border-radius-xl);
+      padding: clamp(2rem, 4.5vw, 3.5rem);
+      box-shadow: var(--shadow-xl);
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .client-portal-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      height: 4px;
+      background: var(--grad-primary);
+      border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+    }
+
+    .pin-input-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      max-width: 460px;
+      margin: 1.75rem auto 1rem auto;
+      flex-wrap: wrap;
+    }
+
+    .pin-input {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-align: center;
+      text-transform: uppercase;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--border-radius-pill);
+      border: 2px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--text-main);
+      width: 220px;
+      outline: none;
+      transition: all var(--trans-fast);
+    }
+
+    .pin-input:focus {
+      border-color: var(--color-indigo);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    .portal-unlocked-box {
+      display: none;
+      margin-top: 2rem;
+      background: #ffffff;
+      border-radius: var(--border-radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--border-subtle);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .portal-unlocked-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .portal-thumb {
+      height: 110px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .portal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ==========================================================================
+       PRICING TIERS
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: stretch;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .pricing-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-xl);
+      border: 1px solid var(--border-subtle);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-md);
+      transition: all var(--trans-smooth);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid transparent;
+      background-image: linear-gradient(#ffffff, #ffffff), var(--grad-primary);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 20px 45px -10px rgba(99, 102, 241, 0.25);
+      transform: scale(1.03);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad-primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: var(--border-radius-pill);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .pricing-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-plan-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .pricing-plan-tagline {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .pricing-amount-wrap {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .pricing-amount {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .pricing-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .pricing-features-list li {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .pricing-features-list li i {
+      color: var(--color-indigo);
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       CLIENT TESTIMONIALS & PRESS
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      transition: all var(--trans-smooth);
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .stars-row {
+      color: #f59e0b;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .client-author-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .client-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--color-indigo);
+    }
+    .client-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .client-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .client-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Press Logos */
+    .press-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      flex-wrap: wrap;
+      margin-top: 3.5rem;
+      opacity: 0.65;
+      filter: grayscale(100%);
+      transition: filter var(--trans-smooth), opacity var(--trans-smooth);
+    }
+
+    .press-strip:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    .press-logo-item {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE BOOKING & INQUIRY FORM
+       ========================================================================== */
+    .booking-section {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .booking-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: var(--border-radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .booking-header {
+      background: var(--grad-primary);
+      padding: 2.5rem 2rem;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .booking-header h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .booking-header p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .booking-form {
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      padding: 0.85rem 1.15rem;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--border-radius-md);
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fdfefe;
+      outline: none;
+      transition: all var(--trans-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--color-indigo);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       FAQ ACCORDION
+       ========================================================================== */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--trans-fast);
+    }
+
+    .faq-item:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .faq-question {
+      padding: 1.25rem 1.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-card-subtle);
+      color: var(--color-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: transform var(--trans-smooth);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+      background: var(--grad-primary);
+      color: #ffffff;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 240px;
+      padding: 0 1.5rem 1.25rem 1.5rem;
+    }
+
+    /* ==========================================================================
+       INSTAGRAM & SOCIAL STRIP
+       ========================================================================== */
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 992px) {
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 576px) {
+      .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .insta-item {
+      position: relative;
+      height: 200px;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .insta-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--trans-smooth);
+    }
+
+    .insta-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(99, 102, 241, 0.75);
+      background: var(--grad-primary);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.5rem;
+      transition: opacity var(--trans-fast);
+    }
+
+    .insta-item:hover .insta-overlay {
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 5rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      margin-bottom: 3.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 576px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-col h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color var(--trans-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-indigo);
+    }
+
+    .social-links-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .social-link-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-card-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all var(--trans-fast);
+    }
+
+    .social-link-btn:hover {
+      background: var(--grad-primary);
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    /* ==========================================================================
+       FULLSCREEN LIGHTBOX MODAL
+       ========================================================================== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content-box {
+      position: relative;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img-wrapper {
+      max-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrapper img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: var(--border-radius-md);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-meta-bar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--border-radius-md);
+      padding: 1rem 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -45px;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .lightbox-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.25rem;
+      backdrop-filter: blur(8px);
+      transition: all var(--trans-fast);
+    }
+
+    .lightbox-nav-btn:hover {
+      background: var(--grad-primary);
+    }
+
+    .lightbox-prev { left: -70px; }
+    .lightbox-next { right: -70px; }
+
+    @media (max-width: 1200px) {
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      z-index: 800;
+      text-decoration: none;
+      transition: all var(--trans-bounce);
+    }
+
+    .floating-whatsapp:hover {
+      transform: scale(1.12);
+      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.6);
+    }
+
+    /* Toast Notification */
+    #toast-notification {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--border-radius-pill);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      z-index: 100000;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #toast-notification.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 992px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card-stack { height: 420px; }
+      .hero-main-card { width: 90%; left: 5%; height: 380px; }
+    }
+  </style>
+</head>
+<body data-palette="default">
+
+  <!-- Floating Ambient Gradient Glow Orbs -->
+  <div class="ambient-glow-container">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+    <div class="ambient-blob blob-4"></div>
+  </div>
+
+  <!-- Rainbow Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <span>✨ <strong>2026/2027 Season Opening:</strong> Limited dates available for luxury destination weddings & high-fashion campaigns worldwide.</span>
+    <a href="#booking">Reserve Your Date &rarr;</a>
+    <button class="announcement-close" onclick="document.getElementById('announcementBar').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo">
+        <div class="logo-aperture-icon">
+          <i class="fa-solid fa-camera-retro"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AMMAN STUDIOS</span>
+          <span class="brand-tagline">Fine Art & Commercial</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#retouching" class="nav-link">Retouch Lab</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#experience" class="nav-link">Workflow</a></li>
+        <li><a href="#gear" class="nav-link">Camera Bag</a></li>
+        <li><a href="#pricing" class="nav-link">Collections</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <!-- Action Group -->
+      <div class="nav-actions">
+        <!-- Palette Mood Switcher -->
+        <div class="palette-dropdown">
+          <button class="palette-btn" id="paletteBtn" title="Switch Gradient Mood Theme">
+            <span class="palette-swatch" style="background: linear-gradient(135deg, #6366f1, #ec4899);"></span>
+            <span>Mood</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.65rem;"></i>
+          </button>
+          <div class="palette-menu" id="paletteMenu">
+            <button class="palette-option" onclick="changeThemePalette('default')">
+              <span class="palette-swatch" style="background: linear-gradient(135deg, #6366f1, #ec4899);"></span>
+              <span>Aurora Prism</span>
+            </button>
+            <button class="palette-option" onclick="changeThemePalette('sunset')">
+              <span class="palette-swatch" style="background: linear-gradient(135deg, #f43f5e, #facc15);"></span>
+              <span>Sunset Gold</span>
+            </button>
+            <button class="palette-option" onclick="changeThemePalette('ocean')">
+              <span class="palette-swatch" style="background: linear-gradient(135deg, #06b6d4, #6366f1);"></span>
+              <span>Ocean Azure</span>
+            </button>
+            <button class="palette-option" onclick="changeThemePalette('berry')">
+              <span class="palette-swatch" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);"></span>
+              <span>Velvet Berry</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="#booking" class="btn btn-gradient">Book Session</a>
+
+        <!-- Mobile Toggle Button -->
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Mobile Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <div class="logo-aperture-icon" style="width: 36px; height: 36px; font-size: 1rem;">
+          <i class="fa-solid fa-camera-retro"></i>
+        </div>
+        <span class="brand-name" style="font-size: 1.2rem;">AMMAN</span>
+      </div>
+      <button class="mobile-toggle" id="closeDrawerBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#portfolio" class="nav-link mobile-link">Portfolio</a></li>
+      <li><a href="#retouching" class="nav-link mobile-link">Retouch Lab</a></li>
+      <li><a href="#services" class="nav-link mobile-link">Services</a></li>
+      <li><a href="#experience" class="nav-link mobile-link">Workflow</a></li>
+      <li><a href="#gear" class="nav-link mobile-link">Camera Bag</a></li>
+      <li><a href="#pricing" class="nav-link mobile-link">Collections</a></li>
+      <li><a href="#faq" class="nav-link mobile-link">FAQ</a></li>
+    </ul>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="#booking" class="btn btn-gradient mobile-link" style="width: 100%;">Inquire Now</a>
+      <div style="font-size: 0.8rem; color: var(--text-dim); text-align: center;">
+        hello@ammanstudios.com
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <header class="hero-section">
+    <div class="container hero-grid">
+      <!-- Left Content -->
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="badge-dot"></span>
+          <span>Premier Light & Color Visuals</span>
+        </div>
+        <h1 class="hero-title">
+          Capturing Life in <span class="grad-text">Vibrant Radiance</span> & Cinematic Emotion.
+        </h1>
+        <p class="hero-desc">
+          We blend fine-art portraiture with documentary truth. From intimate destination elopements to high-fashion covers, every frame is sculpted with luminous light, pure color harmony, and poetic depth.
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-gradient">
+            <span>Explore Portfolio</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#booking" class="btn btn-outline">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Check Availability</span>
+          </a>
+        </div>
+
+        <!-- Trust Stats -->
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">12+</span>
+            <span class="hero-stat-label">Years of Artistry</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">850+</span>
+            <span class="hero-stat-label">Shoots Captured</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">48</span>
+            <span class="hero-stat-label">Global Awards</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual Composition -->
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <!-- Main Hero Showcase Photo -->
+          <div class="hero-main-card">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Cinematic Wedding Couple at Golden Sunset by Amman Studios">
+          </div>
+
+          <!-- Floating EXIF Badge -->
+          <div class="hero-exif-badge">
+            <div class="hero-exif-badge-header">
+              <i class="fa-solid fa-camera"></i>
+              <span>Sony A1 • Master Prime</span>
+            </div>
+            <div class="hero-exif-specs">
+              <span>85mm</span>
+              <span>f/1.2</span>
+              <span>1/2500s</span>
+              <span>ISO 100</span>
+            </div>
+          </div>
+
+          <!-- Floating Client Highlight Subcard -->
+          <div class="hero-subcard-1">
+            <div class="hero-subcard-thumb">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Vogue Editorial Cover Shoot">
+            </div>
+            <div class="hero-subcard-info">
+              <span class="hero-subcard-title">Editorial Portrait</span>
+              <span class="hero-subcard-meta">✦ Paris Fashion Week</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       STICKY FILTER BAR
+       ========================================================================== -->
+  <section class="filter-section" id="portfolio">
+    <div class="container filter-wrapper">
+      <div class="filter-pills" id="filterPillsContainer">
+        <button class="filter-pill active" data-category="all">
+          <span>All Works</span>
+          <span class="filter-counter" id="countAll">12</span>
+        </button>
+        <button class="filter-pill" data-category="weddings">
+          <span>Weddings & Romance</span>
+          <span class="filter-counter">3</span>
+        </button>
+        <button class="filter-pill" data-category="portraits">
+          <span>Editorial Portraits</span>
+          <span class="filter-counter">3</span>
+        </button>
+        <button class="filter-pill" data-category="fashion">
+          <span>High Fashion</span>
+          <span class="filter-counter">2</span>
+        </button>
+        <button class="filter-pill" data-category="landscapes">
+          <span>Landscapes & Drone</span>
+          <span class="filter-counter">2</span>
+        </button>
+        <button class="filter-pill" data-category="commercial">
+          <span>Commercial & Brands</span>
+          <span class="filter-counter">2</span>
+        </button>
+      </div>
+
+      <div class="gallery-view-options">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="gallerySearchInput" placeholder="Filter by vibe, mood...">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PORTFOLIO GALLERY SECTION
+       ========================================================================== -->
+  <section class="section-padding" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">Curated Collections</span>
+        <h2 class="section-title">Visual Stories in <span class="grad-text">Luminous Light</span></h2>
+        <p class="section-subtitle">
+          Explore our signature portfolio spanning royal weddings, timeless portraits, editorial runway, and brand commercials. Click any photograph to inspect camera metadata and full resolution.
+        </p>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Photo 1: Wedding -->
+        <article class="photo-card" data-category="weddings" data-index="0" data-title="Amalfi Coast Golden Sunset" data-location="Positano, Italy" data-specs="Leica M11 • 35mm f/1.4 Summilux • 1/1600s • ISO 64">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" alt="Amalfi Coast Golden Sunset Wedding">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-weddings">Weddings</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Amalfi Coast Sunset</h3>
+                <p class="photo-overlay-desc">Destination wedding celebration overlooking Mediterranean cliffs.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Leica M11 • 35mm f/1.4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Amalfi Coast Sunset</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Positano, Italy</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 2: Portrait -->
+        <article class="photo-card" data-category="portraits" data-index="1" data-title="Studio Radiance & Prism Flare" data-location="Milan Studio, Italy" data-specs="Sony Alpha 1 • 85mm f/1.4 GM • 1/800s • ISO 100">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80" alt="Studio Radiance & Prism Flare Editorial Portrait">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-portraits">Editorial</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Studio Radiance</h3>
+                <p class="photo-overlay-desc">Prismatic skin tone work and soft diffused lighting study.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Sony A1 • 85mm f/1.4 GM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Studio Radiance</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Milan Studio</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 3: Fashion -->
+        <article class="photo-card" data-category="fashion" data-index="2" data-title="Haute Couture in Canary Yellow" data-location="Paris Fashion Week" data-specs="Hasselblad X2D 100C • 55mm f/2.5 • 1/1250s • ISO 64">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80" alt="Haute Couture in Canary Yellow Fashion Editorial">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-fashion">High Fashion</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Canary Yellow Couture</h3>
+                <p class="photo-overlay-desc">Bold color palette celebration for European Vogue feature.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Hasselblad X2D • 55mm f/2.5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Canary Yellow Couture</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Paris Fashion Week</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 4: Wedding -->
+        <article class="photo-card" data-category="weddings" data-index="3" data-title="The Sacred Vow Exchange" data-location="Kyoto, Japan" data-specs="Canon EOS R5 • 50mm f/1.2L • 1/2000s • ISO 100">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80" alt="Sacred Vow Exchange Wedding">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-weddings">Weddings</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">The Sacred Vow</h3>
+                <p class="photo-overlay-desc">Intimate traditional garden ceremony during cherry blossom bloom.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Canon R5 • 50mm f/1.2L</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">The Sacred Vow</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Kyoto, Japan</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 5: Landscape & Drone -->
+        <article class="photo-card" data-category="landscapes" data-index="4" data-title="Alpine Reflections at Emerald Peak" data-location="Banff National Park, Canada" data-specs="DJI Mavic 3 Pro Cine • Hasselblad Camera • 1/1000s • ISO 100">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" alt="Alpine Reflections at Emerald Peak">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-nature">Landscape</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Emerald Peak Aerial</h3>
+                <p class="photo-overlay-desc">Pristine glacial lake reflection bathed in dawn sunlight.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>DJI Mavic 3 Pro • Hasselblad</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Emerald Peak Aerial</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Banff, Canada</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 6: Commercial & Brand -->
+        <article class="photo-card" data-category="commercial" data-index="5" data-title="Chronograph Precision Still Life" data-location="Geneva, Switzerland" data-specs="Phase One IQ4 150MP • Schneider 120mm Macro • f/11 • 1/125s">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80" alt="Luxury Chronograph Commercial Still Life">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-commercial">Commercial</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Swiss Chronograph</h3>
+                <p class="photo-overlay-desc">Commercial horology campaign highlighting sapphire crystal polish.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Phase One 150MP • 120mm Macro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Swiss Chronograph</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Geneva Brand Shoot</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 7: Portrait -->
+        <article class="photo-card" data-category="portraits" data-index="6" data-title="Golden Hour Natural Light Muse" data-location="Florence, Italy" data-specs="Leica SL2-S • 50mm f/1.4 Summilux • 1/3200s • ISO 50">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80" alt="Golden Hour Natural Light Muse Portrait">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-portraits">Editorial</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Golden Hour Muse</h3>
+                <p class="photo-overlay-desc">Raw emotional honesty bathed in Tuscan afternoon warmth.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Leica SL2-S • 50mm f/1.4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Golden Hour Muse</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Florence, Italy</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 8: Fashion -->
+        <article class="photo-card" data-category="fashion" data-index="7" data-title="Bohemian Chic Desert Editorial" data-location="Joshua Tree, California" data-specs="Sony Alpha 1 • 70-200mm f/2.8 GM II • 1/1600s • ISO 100">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1000&q=80" alt="Bohemian Chic Desert Editorial Shoot">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-fashion">High Fashion</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Desert Chic Editorial</h3>
+                <p class="photo-overlay-desc">Summer lookbook campaign for luxury resort wear collection.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Sony A1 • 70-200mm f/2.8 GM II</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Desert Chic Editorial</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> California Desert</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 9: Wedding -->
+        <article class="photo-card" data-category="weddings" data-index="8" data-title="First Dance in Candlelight" data-location="Château de Chantilly, France" data-specs="Canon EOS R5 • 35mm f/1.4L II • 1/500s • ISO 800">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1000&q=80" alt="First Dance in Candlelight Wedding Celebration">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-weddings">Weddings</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Château First Dance</h3>
+                <p class="photo-overlay-desc">Atmospheric candlelit ballroom grand reception in France.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Canon R5 • 35mm f/1.4L II</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Château First Dance</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> France</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 10: Landscape -->
+        <article class="photo-card" data-category="landscapes" data-index="9" data-title="Misty Sunrise Ridge" data-location="Dolomites, Italy" data-specs="Nikon Z9 • 24-70mm f/2.8 S • 1/400s • ISO 64">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80" alt="Misty Sunrise Ridge in Dolomites">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-nature">Landscape</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Dolomite Alpine Mist</h3>
+                <p class="photo-overlay-desc">Dramatic atmospheric inversion layers captured at sunrise.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Nikon Z9 • 24-70mm f/2.8 S</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Dolomite Alpine Mist</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Dolomites, Italy</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 11: Commercial -->
+        <article class="photo-card" data-category="commercial" data-index="10" data-title="Haute Parfumerie Flacon" data-location="Paris Atelier" data-specs="Sony Alpha 1 • 90mm f/2.8 Macro G • f/8 • 1/160s • Profoto D2">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=80" alt="Haute Parfumerie Flacon Product Commercial">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-commercial">Commercial</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Artisan Parfumerie</h3>
+                <p class="photo-overlay-desc">Studio glassware refraction and delicate botanicals setup.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Sony A1 • 90mm Macro G</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Artisan Parfumerie</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Paris Studio</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Photo 12: Portrait -->
+        <article class="photo-card" data-category="portraits" data-index="11" data-title="Moody Architectural Portrait" data-location="Berlin, Germany" data-specs="Leica M11 • 50mm f/0.95 Noctilux • 1/1000s • ISO 125">
+          <div class="photo-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80" alt="Moody Architectural Portrait of Man">
+            <div class="photo-hover-overlay">
+              <div class="photo-overlay-top">
+                <span class="category-badge-tag tag-portraits">Editorial</span>
+                <button class="photo-like-btn" onclick="toggleLike(event, this)" aria-label="Favorite"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div class="photo-overlay-bottom">
+                <h3 class="photo-overlay-title">Noctilux Character</h3>
+                <p class="photo-overlay-desc">Razor-thin depth of field and creamy vintage Leica bokeh.</p>
+                <div class="photo-overlay-specs">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Leica M11 • 50mm f/0.95</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-info-bar">
+            <div>
+              <div class="photo-meta-title">Noctilux Character</div>
+              <div class="photo-meta-sub"><i class="fa-solid fa-location-dot"></i> Berlin Studio</div>
+            </div>
+            <span class="photo-inspect-pill">View &rarr;</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BEFORE / AFTER RETOUCHING INTERACTIVE LAB
+       ========================================================================== */
+  <section class="section-padding comparison-section" id="retouching">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">Craftsmanship & Post-Production</span>
+        <h2 class="section-title">The Art of <span class="grad-text">Digital Mastery</span></h2>
+        <p class="section-subtitle">
+          See the transformation between flat uncompressed RAW sensor captures and our bespoke hand-graded color finishes. Drag the slider to experience our signature color science.
+        </p>
+      </div>
+
+      <div class="comparison-card">
+        <!-- Preset Switchers -->
+        <div class="comparison-presets-bar">
+          <button class="preset-btn active" onclick="switchRetouchPreset(0, this)">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Editorial Beauty (Milan)
+          </button>
+          <button class="preset-btn" onclick="switchRetouchPreset(1, this)">
+            <i class="fa-solid fa-sun"></i> Golden Hour Wedding (Amalfi)
+          </button>
+          <button class="preset-btn" onclick="switchRetouchPreset(2, this)">
+            <i class="fa-solid fa-mountain"></i> Glacial Alpine Aerial (Banff)
+          </button>
+        </div>
+
+        <!-- Interactive Comparison Slider Container -->
+        <div class="compare-container" id="compareContainer">
+          <span class="badge-raw">RAW Flat Sensor</span>
+          <span class="badge-graded">Amman Color Science</span>
+
+          <!-- After Image (Color Graded) -->
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80" alt="Master Color Graded Result" class="compare-img-after" id="compareImgAfter">
+
+          <!-- Before Image Wrapper (RAW flat) -->
+          <div class="compare-img-before-wrapper" id="compareBeforeWrap">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80" alt="Raw Flat Sensor Input" id="compareImgBefore">
+          </div>
+
+          <!-- Draggable Divider Line & Knob -->
+          <div class="compare-slider-handle" id="compareHandle">
+            <div class="handle-circle">
+              <i class="fa-solid fa-arrows-left-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retouching Capabilities List -->
+        <div class="comparison-features-grid">
+          <div class="comp-feature">
+            <div class="comp-feature-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div>
+              <h4>Skin Texture Preservation</h4>
+              <p>Frequency separation retaining natural micro-pores without artificial plastic blurring.</p>
+            </div>
+          </div>
+          <div class="comp-feature">
+            <div class="comp-feature-icon"><i class="fa-solid fa-sun"></i></div>
+            <div>
+              <h4>Highlight Roll-off</h4>
+              <p>Analog film-inspired gradual highlight compression that renders sunset skies with silkiness.</p>
+            </div>
+          </div>
+          <div class="comp-feature">
+            <div class="comp-feature-icon"><i class="fa-solid fa-palette"></i></div>
+            <div>
+              <h4>Harmonic Color Palettes</h4>
+              <p>Custom LUT color grading matching couture textiles, skin undertones, and scenic greenery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SIGNATURE SERVICES
+       ========================================================================== -->
+  <section class="section-padding" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">Bespoke Offerings</span>
+        <h2 class="section-title">Photography <span class="grad-text">Specializations</span></h2>
+        <p class="section-subtitle">
+          Whether documenting your most emotional milestone or executing a worldwide brand campaign, we bring world-class creative direction and uncompromising visual mastery.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1: Weddings -->
+        <div class="service-card" style="--card-gradient: var(--grad-sunset);">
+          <div class="service-icon-box" style="background: var(--grad-sunset);">
+            <i class="fa-solid fa-ring"></i>
+          </div>
+          <h3 class="service-title">Destination Weddings & Celebrations</h3>
+          <p class="service-desc">
+            Cinematic fine-art storytelling for discerning couples worldwide. We document raw emotion, candid unscripted glances, and lavish architectural grandeur.
+          </p>
+          <ul class="service-deliverables">
+            <li><i class="fa-solid fa-circle-check"></i> 8 to 12 Hours Multi-Shooter Coverage</li>
+            <li><i class="fa-solid fa-circle-check"></i> 600+ Hand-Retouched Master Files</li>
+            <li><i class="fa-solid fa-circle-check"></i> 4K Cinematic Drone Aerials Included</li>
+            <li><i class="fa-solid fa-circle-check"></i> Italian Hand-Bound Leather Album</li>
+          </ul>
+          <div class="service-pricing-row">
+            <div>
+              <div class="service-price-tag">$4,800</div>
+              <div class="service-price-sub">Starting package price</div>
+            </div>
+            <a href="#booking" class="btn btn-outline" style="padding: 0.5rem 1.15rem; font-size: 0.82rem;">Inquire</a>
+          </div>
+        </div>
+
+        <!-- Service 2: Fashion Editorial -->
+        <div class="service-card" style="--card-gradient: var(--grad-berry);">
+          <div class="service-icon-box" style="background: var(--grad-berry);">
+            <i class="fa-solid fa-vest-patches"></i>
+          </div>
+          <h3 class="service-title">Haute Couture & Fashion Editorial</h3>
+          <p class="service-desc">
+            Visual storytelling tailored for designer lookbooks, magazine editorials, model portfolios, and luxury advertising campaigns with dynamic studio lighting.
+          </p>
+          <ul class="service-deliverables">
+            <li><i class="fa-solid fa-circle-check"></i> Full Art Direction & Moodboarding</li>
+            <li><i class="fa-solid fa-circle-check"></i> On-Location or Studio Production</li>
+            <li><i class="fa-solid fa-circle-check"></i> Commercial Licensing & Rights</li>
+            <li><i class="fa-solid fa-circle-check"></i> High-End Magazine Retouching</li>
+          </ul>
+          <div class="service-pricing-row">
+            <div>
+              <div class="service-price-tag">$3,200</div>
+              <div class="service-price-sub">Per day production</div>
+            </div>
+            <a href="#booking" class="btn btn-outline" style="padding: 0.5rem 1.15rem; font-size: 0.82rem;">Inquire</a>
+          </div>
+        </div>
+
+        <!-- Service 3: Portraits -->
+        <div class="service-card" style="--card-gradient: var(--grad-primary);">
+          <div class="service-icon-box" style="background: var(--grad-primary);">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <h3 class="service-title">Executive & Fine-Art Portraits</h3>
+          <p class="service-desc">
+            Elevating individual presence through sculpted chiaroscuro light and relaxed authentic posing. For artists, founders, actors, and collectors.
+          </p>
+          <ul class="service-deliverables">
+            <li><i class="fa-solid fa-circle-check"></i> 2 to 3 Hour Private Studio Session</li>
+            <li><i class="fa-solid fa-circle-check"></i> Up to 4 Wardrobe & Backdrop Changes</li>
+            <li><i class="fa-solid fa-circle-check"></i> 25 Signature Magazine Retouched Files</li>
+            <li><i class="fa-solid fa-circle-check"></i> Same-Day Proofing Gallery</li>
+          </ul>
+          <div class="service-pricing-row">
+            <div>
+              <div class="service-price-tag">$1,450</div>
+              <div class="service-price-sub">All-inclusive session</div>
+            </div>
+            <a href="#booking" class="btn btn-outline" style="padding: 0.5rem 1.15rem; font-size: 0.82rem;">Inquire</a>
+          </div>
+        </div>
+
+        <!-- Service 4: Commercial & Brand -->
+        <div class="service-card" style="--card-gradient: var(--grad-ocean);">
+          <div class="service-icon-box" style="background: var(--grad-ocean);">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3 class="service-title">Commercial Brand & Architecture</h3>
+          <p class="service-desc">
+            Striking visual campaigns for boutique hotels, luxury real estate, Swiss timepieces, perfume ateliers, and global product launches with medium format precision.
+          </p>
+          <ul class="service-deliverables">
+            <li><i class="fa-solid fa-circle-check"></i> 100MP+ Medium Format Capture</li>
+            <li><i class="fa-solid fa-circle-check"></i> Architectural Perspective Control</li>
+            <li><i class="fa-solid fa-circle-check"></i> Multi-Platform Asset Delivery</li>
+            <li><i class="fa-solid fa-circle-check"></i> Unlimited Global Digital Rights</li>
+          </ul>
+          <div class="service-pricing-row">
+            <div>
+              <div class="service-price-tag">$3,900</div>
+              <div class="service-price-sub">Per campaign project</div>
+            </div>
+            <a href="#booking" class="btn btn-outline" style="padding: 0.5rem 1.15rem; font-size: 0.82rem;">Inquire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CREATIVE PROCESS & WORKFLOW
+       ========================================================================== -->
+  <section class="section-padding" id="experience" style="background: var(--bg-card-subtle);">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">The Experience</span>
+        <h2 class="section-title">Seamless Four-Step <span class="grad-text">Creative Journey</span></h2>
+        <p class="section-subtitle">
+          From the first spark of conceptual inspiration to the final delivery of museum-grade prints, our workflow ensures peace of mind, artistic excellence, and unforgettable memories.
+        </p>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Step 1 -->
+        <div class="timeline-step">
+          <div class="timeline-num">01</div>
+          <h3>Consultation & Vision Board</h3>
+          <p>
+            We align on your distinct visual aesthetic, color preferences, mood references, wardrobe concepts, and location scouting to create a tailored production deck.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-step">
+          <div class="timeline-num">02</div>
+          <h3>Timeline & Art Direction</h3>
+          <p>
+            We curate exact golden-hour sun positions, atmospheric lighting setups, permit logistics, and shot lists so your shooting day feels relaxed and effortless.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-step">
+          <div class="timeline-num">03</div>
+          <h3>The Production Shoot</h3>
+          <p>
+            Guided gentle direction meets natural spontaneous movement. We create a comfortable, fun environment while capturing world-class, breathtaking frames.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-step">
+          <div class="timeline-num">04</div>
+          <h3>Master Hand-Color & Gallery</h3>
+          <p>
+            Every selected image undergoes our proprietary color grading and delicate skin retouching. Delivered in a private 4K digital vault with archival fine-art prints.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BEHIND THE LENS: GEAR & CRAFTSMANSHIP
+       ========================================================================== -->
+  <section class="section-padding gear-section" id="gear">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">Flagship Standards</span>
+        <h2 class="section-title">What’s in Our <span class="grad-text">Camera Bag</span></h2>
+        <p class="section-subtitle">
+          We invest in top-tier optical engineering, cinema glass, and strobe hardware to ensure extraordinary dynamic range, razor clarity, and zero technical compromises.
+        </p>
+      </div>
+
+      <div class="gear-grid">
+        <div class="gear-card">
+          <div class="gear-icon"><i class="fa-solid fa-camera"></i></div>
+          <div class="gear-info">
+            <span class="gear-role">Primary System</span>
+            <h4>Sony Alpha 1 & Leica M11</h4>
+            <p>50MP full-frame bodies delivering 30fps burst, dual native ISO, and timeless German rangefinder color rendition.</p>
+          </div>
+        </div>
+
+        <div class="gear-card">
+          <div class="gear-icon"><i class="fa-solid fa-circle-dot"></i></div>
+          <div class="gear-info">
+            <span class="gear-role">Prime Optics</span>
+            <h4>Sony G-Master f/1.2 Glass</h4>
+            <p>50mm f/1.2 GM, 85mm f/1.4 GM II, and 35mm f/1.4 GM for jaw-dropping subject separation and painterly bokeh.</p>
+          </div>
+        </div>
+
+        <div class="gear-card">
+          <div class="gear-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div class="gear-info">
+            <span class="gear-role">Lighting System</span>
+            <h4>Profoto B10X Plus Strobes</h4>
+            <p>High-speed sync 500Ws portable lighting with giant Octa softboxes replicating soft window daylight anywhere.</p>
+          </div>
+        </div>
+
+        <div class="gear-card">
+          <div class="gear-icon"><i class="fa-solid fa-helicopter"></i></div>
+          <div class="gear-info">
+            <span class="gear-role">Aerial Perspective</span>
+            <h4>DJI Mavic 3 Pro Cine</h4>
+            <p>Triple optical Hasselblad camera system recording 5.1K Apple ProRes cinema footage from scenic heights.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIP CLIENT GALLERY ACCESS DEMO (INTERACTIVE FEATURE)
+       ========================================================================== -->
+  <section class="section-padding" style="background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);">
+    <div class="container">
+      <div class="client-portal-card">
+        <span class="badge-pill">VIP Client Experience</span>
+        <h2 class="section-title" style="margin-bottom: 0.75rem;">Private Client Proofing Vault</h2>
+        <p class="section-subtitle" style="max-width: 620px; margin: 0 auto;">
+          Our clients receive private cloud access to review, star favorites, and instantly download full-resolution archival jpegs. Try our live demo using code: <strong style="color: var(--color-indigo);">AMMAN2026</strong>
+        </p>
+
+        <div class="pin-input-group">
+          <input type="text" id="demoPinInput" class="pin-input" placeholder="ENTER PIN" value="AMMAN2026" maxlength="9">
+          <button class="btn btn-gradient" onclick="unlockClientDemo()">
+            <i class="fa-solid fa-lock-open"></i> Unlock Demo Vault
+          </button>
+        </div>
+
+        <!-- Unlocked Demo Preview -->
+        <div class="portal-unlocked-box" id="portalUnlockedBox">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+            <div style="text-align: left;">
+              <h4 style="font-size: 1.1rem; color: var(--text-main); font-weight: 700;">Eleanor & Arthur | Villa Cimbrone Wedding</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Ravello, Italy • 482 Master Assets • Unlocked in Full 4K Resolution</p>
+            </div>
+            <button class="btn btn-outline" style="font-size: 0.8rem; padding: 0.45rem 1rem;" onclick="showToast('Downloading sample gallery zip archive (850 MB)...')">
+              <i class="fa-solid fa-cloud-arrow-down"></i> Download All (ZIP)
+            </button>
+          </div>
+
+          <div class="portal-unlocked-grid">
+            <div class="portal-thumb"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Sample 1"></div>
+            <div class="portal-thumb"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Sample 2"></div>
+            <div class="portal-thumb"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=80" alt="Sample 3"></div>
+            <div class="portal-thumb"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=400&q=80" alt="Sample 4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PRICING PACKAGES
+       ========================================================================== -->
+  <section class="section-padding" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">Investment Packages</span>
+        <h2 class="section-title">Transparent & Curated <span class="grad-text">Collections</span></h2>
+        <p class="section-subtitle">
+          Transparent investments designed to provide comprehensive, stress-free coverage. Custom bespoke quotes are also available for multi-day international assignments.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Plan 1 -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <div class="pricing-plan-name">The Essential Story</div>
+            <div class="pricing-plan-tagline">Ideal for intimate ceremonies, elopements & creative studio portraiture.</div>
+          </div>
+          <div class="pricing-amount-wrap">
+            <div class="pricing-amount">$2,400</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">Single-day intimate coverage</div>
+          </div>
+          <ul class="pricing-features-list">
+            <li><i class="fa-solid fa-check"></i> Up to 5 Hours of Continuous Photography</li>
+            <li><i class="fa-solid fa-check"></i> Lead Principal Photographer</li>
+            <li><i class="fa-solid fa-check"></i> 250+ Master Color-Graded High-Res Files</li>
+            <li><i class="fa-solid fa-check"></i> Private Online VIP Proofing Gallery</li>
+            <li><i class="fa-solid fa-check"></i> Full Personal Printing Rights</li>
+            <li><i class="fa-solid fa-check"></i> 3-Week Delivery Turnaround</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Select Collection</a>
+        </div>
+
+        <!-- Plan 2: Featured -->
+        <div class="pricing-card featured">
+          <span class="featured-badge">Most Popular</span>
+          <div class="pricing-header">
+            <div class="pricing-plan-name">The Signature Royal</div>
+            <div class="pricing-plan-tagline">Our most sought-after full-day wedding and luxury editorial package.</div>
+          </div>
+          <div class="pricing-amount-wrap">
+            <div class="pricing-amount grad-text">$4,950</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">Full celebration coverage</div>
+          </div>
+          <ul class="pricing-features-list">
+            <li><i class="fa-solid fa-check" style="color: var(--color-pink);"></i> Up to 10 Hours of Full Coverage</li>
+            <li><i class="fa-solid fa-check" style="color: var(--color-pink);"></i> Two Master Photographers (Lead + Associate)</li>
+            <li><i class="fa-solid fa-check" style="color: var(--color-pink);"></i> 650+ Hand-Retouched High-Res Images</li>
+            <li><i class="fa-solid fa-check" style="color: var(--color-pink);"></i> Complimentary Sunset Engagement Session</li>
+            <li><i class="fa-solid fa-check" style="color: var(--color-pink);"></i> 4K Cinematic Aerial Drone Footage</li>
+            <li><i class="fa-solid fa-check" style="color: var(--color-pink);"></i> 30-Page Handcrafted Italian Fine Art Album</li>
+            <li><i class="fa-solid fa-check" style="color: var(--color-pink);"></i> 48-Hour Sneak Peek Preview (50 Highlights)</li>
+          </ul>
+          <a href="#booking" class="btn btn-gradient" style="width: 100%;">Select Signature</a>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <div class="pricing-plan-name">The Editorial Couture</div>
+            <div class="pricing-plan-tagline">For international multi-day celebrations and luxury brand campaigns.</div>
+          </div>
+          <div class="pricing-amount-wrap">
+            <div class="pricing-amount">$8,200</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">Multi-day unlimited production</div>
+          </div>
+          <ul class="pricing-features-list">
+            <li><i class="fa-solid fa-check"></i> Multi-Day Coverage (Rehearsal + Wedding + Brunch)</li>
+            <li><i class="fa-solid fa-check"></i> Full 3-Person Photography & Drone Crew</li>
+            <li><i class="fa-solid fa-check"></i> 1,000+ Bespoke Color-Graded Files</li>
+            <li><i class="fa-solid fa-check"></i> Custom Luxury Linen Box & Twin Parent Albums</li>
+            <li><i class="fa-solid fa-check"></i> Worldwide Travel & Accommodation Included</li>
+            <li><i class="fa-solid fa-check"></i> Priority 10-Day Expedited Delivery</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Select Couture</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CLIENT TESTIMONIALS & PRESS
+       ========================================================================== -->
+  <section class="section-padding" style="background: var(--bg-card-subtle);">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">Rave Reviews</span>
+        <h2 class="section-title">Words from Our <span class="grad-text">Cherished Clients</span></h2>
+        <p class="section-subtitle">
+          Over a decade of storytelling has allowed us to form profound bonds with couples, art directors, and families across the globe.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "Amman Studios captured our Lake Como wedding with an elegance that brought us to tears. Their command of golden hour light and effortless direction made us look like we stepped out of Italian Vogue."
+          </p>
+          <div class="client-author-row">
+            <div class="client-avatar">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Serena & Julian">
+            </div>
+            <div class="client-info">
+              <h4>Serena & Julian Vance</h4>
+              <p>Lake Como, Italy • Destination Wedding</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "As a Creative Director, I have high standards for color fidelity and retouching. Amman Studios delivered a lookbook campaign for our autumn collection that exceeded all retail engagement targets."
+          </p>
+          <div class="client-author-row">
+            <div class="client-avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Marcus Dupont">
+            </div>
+            <div class="client-info">
+              <h4>Marcus Dupont</h4>
+              <p>Creative Director, Maison Atelier Paris</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "The online private proofing gallery was so intuitive for our families across three continents to view and order prints! The fine-art photo album is now our family's most precious heirloom."
+          </p>
+          <div class="client-author-row">
+            <div class="client-avatar">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Priya & Karthik">
+            </div>
+            <div class="client-info">
+              <h4>Priya & Dr. Karthik Sundar</h4>
+              <p>Chennai & Jaipur Royal Wedding</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured In Press -->
+      <div class="press-strip">
+        <span class="press-logo-item">VOGUE</span>
+        <span class="press-logo-item">HARPER’S BAZAAR</span>
+        <span class="press-logo-item">ELLE</span>
+        <span class="press-logo-item">WEDDINGWIRE</span>
+        <span class="press-logo-item">RANGEFINDER</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERACTIVE BOOKING FORM
+       ========================================================================== -->
+  <section class="section-padding booking-section" id="booking">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-header">
+          <span class="badge-pill" style="background: rgba(255, 255, 255, 0.2); color: #ffffff; border-color: rgba(255, 255, 255, 0.3);">Get in Touch</span>
+          <h3>Let’s Create Something Unforgettable</h3>
+          <p>Tell us about your upcoming date, dream location, and visual desires. We respond within 24 hours with custom packages and availability.</p>
+        </div>
+
+        <form class="booking-form" id="bookingForm" onsubmit="handleBookingSubmit(event)">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="clientName">Your Full Name *</label>
+              <input type="text" id="clientName" class="form-control" placeholder="e.g. Eleanor Vance" required>
+            </div>
+            <div class="form-group">
+              <label for="clientEmail">Email Address *</label>
+              <input type="email" id="clientEmail" class="form-control" placeholder="eleanor@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="clientPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="clientPhone" class="form-control" placeholder="+1 (555) 019-2834" required>
+            </div>
+            <div class="form-group">
+              <label for="sessionType">Photography Category *</label>
+              <select id="sessionType" class="form-control" required>
+                <option value="">Select a service category...</option>
+                <option value="Destination Wedding">Destination Wedding & Celebration</option>
+                <option value="Editorial & Fashion">Haute Couture & Fashion Editorial</option>
+                <option value="Studio Portrait">Fine-Art & Executive Portrait</option>
+                <option value="Commercial Campaign">Commercial Brand & Architecture</option>
+                <option value="Elopement">Intimate Couple Elopement</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="eventDate">Estimated Event / Shoot Date</label>
+              <input type="date" id="eventDate" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="eventLocation">Location / Destination Venue</label>
+              <input type="text" id="eventLocation" class="form-control" placeholder="e.g. Positano, Italy or Studio">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="clientBudget">Approximate Investment Budget Range</label>
+            <select id="clientBudget" class="form-control">
+              <option value="$2,000 - $4,000">$2,000 – $4,000</option>
+              <option value="$4,000 - $7,000" selected>$4,000 – $7,000 (Signature Collections)</option>
+              <option value="$7,000 - $12,000+">$7,000 – $12,000+ (Luxury Multi-Day Production)</option>
+              <option value="Custom Bespoke">Bespoke Commercial Campaign</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clientMessage">Tell Us About Your Vision & Story *</label>
+            <textarea id="clientMessage" class="form-control" placeholder="Share your inspirations, venue details, or any special requests..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gradient" style="padding: 1rem 2rem; font-size: 1.05rem;">
+            <span>Send Reservation Inquiry</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FREQUENTLY ASKED QUESTIONS
+       ========================================================================== -->
+  <section class="section-padding" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-pill">Common Inquiries</span>
+        <h2 class="section-title">Frequently Asked <span class="grad-text">Questions</span></h2>
+        <p class="section-subtitle">
+          Everything you need to know about booking, travel arrangements, turnaround schedules, and image ownership.
+        </p>
+      </div>
+
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item active">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>What is your typical turnaround time for wedding & editorial galleries?</span>
+            <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+          </div>
+          <div class="faq-answer">
+            For weddings and multi-day celebrations, you receive a curated 50-image "Sneak Peek" within 48 to 72 hours of your celebration so you can share highlights immediately. The complete master gallery of 600+ retouched files is delivered within 3 to 4 weeks. Commercial lookbooks are delivered within 7 business days.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Do you travel for destination shoots worldwide?</span>
+            <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+          </div>
+          <div class="faq-answer">
+            Yes! Over 60% of our calendar takes place across Europe, North America, Southeast Asia, and India. Our destination packages provide all-inclusive travel logistics with transparent flat rates, so you never have to worry about unexpected flight or lodging surcharges.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Do we receive printing rights and high-resolution files?</span>
+            <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+          </div>
+          <div class="faq-answer">
+            Absolutely. Every deliverable image is provided in non-watermarked, 300 DPI high-resolution JPG format suitable for billboard-scale printing, as well as optimized web-resolution sizes for social media sharing. You receive full personal printing and display rights.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>What happens in case of inclement weather during outdoor shoots?</span>
+            <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+          </div>
+          <div class="faq-answer">
+            We are seasoned professionals adept with indoor artificial flash and architectural spaces. In fact, overcast and misty conditions often produce the softest, most romantic editorial portraits! For portrait sessions, we also offer flexible date rescheduling without fees.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>How do we secure our date on your studio calendar?</span>
+            <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+          </div>
+          <div class="faq-answer">
+            A 30% retainer deposit and a countersigned online photography agreement secures your date exclusively on our calendar. The remaining balance is split into convenient installments prior to the shoot date.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INSTAGRAM & SOCIAL STRIP
+       ========================================================================== -->
+  <section class="section-padding" style="padding-bottom: 0;">
+    <div class="container" style="text-align: center; margin-bottom: 2rem;">
+      <span class="badge-pill">Connect With Us</span>
+      <h3 style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 700;">Follow Our Visual Journey <span class="grad-text">@ammanstudios</span></h3>
+    </div>
+    <div class="instagram-grid">
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Instagram 1">
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Instagram 2">
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80" alt="Instagram 3">
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Instagram 4">
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Instagram 5">
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="Instagram 6">
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SITE FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 1.25rem;">
+            <div class="logo-aperture-icon">
+              <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">AMMAN STUDIOS</span>
+              <span class="brand-tagline">Fine Art & Commercial</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; max-width: 340px;">
+            Celebrating light, vibrant human connection, and cinematic fine-art storytelling across destination weddings, luxury editorial campaigns, and brand visuals worldwide.
+          </p>
+          <div class="social-links-row">
+            <a href="#" class="social-link-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link-btn" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#" class="social-link-btn" aria-label="Vimeo"><i class="fa-brands fa-vimeo-v"></i></a>
+            <a href="#" class="social-link-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#portfolio">Curated Portfolio</a></li>
+            <li><a href="#retouching">Before & After Lab</a></li>
+            <li><a href="#services">Our Specializations</a></li>
+            <li><a href="#experience">The Client Journey</a></li>
+            <li><a href="#pricing">Investment Collections</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4>Specialties</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Destination Weddings</a></li>
+            <li><a href="#services">Haute Couture Runway</a></li>
+            <li><a href="#services">Fine-Art Studio Portraits</a></li>
+            <li><a href="#services">Commercial Campaigns</a></li>
+            <li><a href="#services">Cinematic Drone 5K</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-col">
+          <h4>Studio Atelier</h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem;">
+            <strong>Global Inquiries:</strong><br>
+            contact@ammanstudios.com<br>
+            +1 (800) 492-9182 / +91 98400 12345
+          </p>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            <strong>Ateliers:</strong><br>
+            Paris • Milan • Chennai • New York
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 AMMAN STUDIOS. All visual rights reserved. Designed with pure light & vibrant gradient harmony.
+        </div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#" style="color: var(--text-dim); text-decoration: none;">Privacy Policy</a>
+          <a href="#" style="color: var(--text-dim); text-decoration: none;">Terms of Service</a>
+          <a href="#" style="color: var(--text-dim); text-decoration: none;">Client Contract Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       FULLSCREEN LIGHTBOX MODAL
+       ========================================================================== -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content-box">
+      <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close Lightbox">&times;</button>
+      
+      <!-- Nav Arrows -->
+      <button class="lightbox-nav-btn lightbox-prev" id="lightboxPrevBtn" aria-label="Previous Photo"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="lightbox-nav-btn lightbox-next" id="lightboxNextBtn" aria-label="Next Photo"><i class="fa-solid fa-chevron-right"></i></button>
+
+      <div class="lightbox-img-wrapper">
+        <img src="" alt="Fullscreen Lightbox Inspection" id="lightboxImg">
+      </div>
+
+      <div class="lightbox-meta-bar">
+        <div>
+          <h4 id="lightboxTitle" style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">Amalfi Coast Sunset</h4>
+          <p id="lightboxLocation" style="font-size: 0.82rem; color: var(--text-muted);"><i class="fa-solid fa-location-dot"></i> Positano, Italy</p>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg-card-subtle); padding: 0.4rem 0.85rem; border-radius: 6px;" id="lightboxSpecs">
+          Leica M11 • 35mm f/1.4
+        </div>
+        <a href="#booking" class="btn btn-gradient" style="padding: 0.5rem 1.25rem; font-size: 0.82rem;" onclick="closeLightbox()">
+          Book Shoot Like This
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a href="https://wa.me/919840012345?text=Hello%20Amman%20Studios%2C%20I%20would%20like%20to%20inquire%20about%20a%20photography%20session" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Inquire via WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Toast Notification Box -->
+  <div id="toast-notification">
+    <i class="fa-solid fa-circle-check" style="color: #10b981;"></i>
+    <span id="toastMsg">Action completed successfully.</span>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ========================================================================== -->
+  <script>
+    // 1. Rainbow Scroll Progress Bar & Sticky Header Shadow
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById('scroll-progress');
+      if (progressBar) progressBar.style.width = scrolled + '%';
+
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        if (winScroll > 40) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+    });
+
+    // 2. Palette Theme Switcher
+    const paletteBtn = document.getElementById('paletteBtn');
+    const paletteMenu = document.getElementById('paletteMenu');
+
+    if (paletteBtn && paletteMenu) {
+      paletteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        paletteMenu.classList.toggle('show');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!paletteBtn.contains(e.target)) {
+          paletteMenu.classList.remove('show');
+        }
+      });
+    }
+
+    function changeThemePalette(name) {
+      document.body.setAttribute('data-palette', name);
+      if (paletteMenu) paletteMenu.classList.remove('show');
+      showToast('Theme mood switched to: ' + name.toUpperCase());
+    }
+
+    // 3. Mobile Drawer Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+
+    function toggleDrawer(open) {
+      if (open) {
+        mobileDrawer.classList.add('open');
+        drawerOverlay.classList.add('open');
+      } else {
+        mobileDrawer.classList.remove('open');
+        drawerOverlay.classList.remove('open');
+      }
+    }
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+    if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+    if (drawerOverlay) drawerOverlay.addEventListener('click', () => toggleDrawer(false));
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => toggleDrawer(false));
+    });
+
+    // 4. Portfolio Category Filtering & Search
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const photoCards = document.querySelectorAll('.photo-card');
+    const gallerySearchInput = document.getElementById('gallerySearchInput');
+
+    function filterGallery() {
+      const activeCategory = document.querySelector('.filter-pill.active')?.getAttribute('data-category') || 'all';
+      const query = (gallerySearchInput?.value || '').toLowerCase().trim();
+
+      photoCards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        const cardTitle = (card.getAttribute('data-title') || '').toLowerCase();
+        const cardLoc = (card.getAttribute('data-location') || '').toLowerCase();
+
+        const matchesCat = (activeCategory === 'all' || cardCat === activeCategory);
+        const matchesQuery = (!query || cardTitle.includes(query) || cardLoc.includes(query) || cardCat.includes(query));
+
+        if (matchesCat && matchesQuery) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        filterGallery();
+      });
+    });
+
+    if (gallerySearchInput) {
+      gallerySearchInput.addEventListener('input', filterGallery);
+    }
+
+    // 5. Like / Favorite Photo Button
+    function toggleLike(e, btn) {
+      e.stopPropagation();
+      btn.classList.toggle('liked');
+      const icon = btn.querySelector('i');
+      if (btn.classList.contains('liked')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+        showToast('Saved to your dream moodboard ❤️');
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+        showToast('Removed from moodboard');
+      }
+    }
+
+    // 6. Interactive Lightbox Modal
+    let currentLightboxIdx = 0;
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxLocation = document.getElementById('lightboxLocation');
+    const lightboxSpecs = document.getElementById('lightboxSpecs');
+    const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+    const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+    const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+
+    function openLightbox(index) {
+      const card = document.querySelector(`.photo-card[data-index="${index}"]`);
+      if (!card) return;
+
+      currentLightboxIdx = index;
+      const img = card.querySelector('.photo-media-wrapper img');
+      const title = card.getAttribute('data-title');
+      const loc = card.getAttribute('data-location');
+      const specs = card.getAttribute('data-specs');
+
+      lightboxImg.src = img.src;
+      lightboxTitle.textContent = title;
+      lightboxLocation.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${loc}`;
+      lightboxSpecs.textContent = specs;
+
+      lightboxModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function stepLightbox(delta) {
+      let nextIdx = currentLightboxIdx + delta;
+      if (nextIdx < 0) nextIdx = photoCards.length - 1;
+      if (nextIdx >= photoCards.length) nextIdx = 0;
+      openLightbox(nextIdx);
+    }
+
+    photoCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.getAttribute('data-index'), 10);
+        openLightbox(idx);
+      });
+    });
+
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+    if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+    if (lightboxNextBtn) lightboxNextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightboxModal.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    // 7. Interactive Before / After Retouching Slider
+    const compareContainer = document.getElementById('compareContainer');
+    const compareBeforeWrap = document.getElementById('compareBeforeWrap');
+    const compareHandle = document.getElementById('compareHandle');
+    let isDragging = false;
+
+    function setSliderPosition(x) {
+      const rect = compareContainer.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      if (pos < 0.05) pos = 0.05;
+      if (pos > 0.95) pos = 0.95;
+
+      const percent = pos * 100;
+      compareBeforeWrap.style.width = percent + '%';
+      compareHandle.style.left = percent + '%';
+    }
+
+    if (compareContainer) {
+      const onMove = (e) => {
+        if (!isDragging) return;
+        const pageX = e.pageX || (e.touches && e.touches[0].pageX);
+        if (pageX) setSliderPosition(pageX);
+      };
+
+      const startDrag = (e) => {
+        isDragging = true;
+        const pageX = e.pageX || (e.touches && e.touches[0].pageX);
+        if (pageX) setSliderPosition(pageX);
+      };
+
+      const stopDrag = () => { isDragging = false; };
+
+      compareContainer.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', stopDrag);
+
+      compareContainer.addEventListener('touchstart', startDrag, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', stopDrag);
+    }
+
+    // Retouch Preset Switcher
+    const retouchPresets = [
+      {
+        after: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80",
+        before: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        after: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80",
+        before: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        after: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+        before: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80"
+      }
+    ];
+
+    function switchRetouchPreset(idx, btn) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const preset = retouchPresets[idx];
+      const imgAfter = document.getElementById('compareImgAfter');
+      const imgBefore = document.getElementById('compareImgBefore');
+
+      if (imgAfter && imgBefore && preset) {
+        imgAfter.src = preset.after;
+        imgBefore.src = preset.before;
+      }
+    }
+
+    // 8. Client Portal Demo Unlock
+    function unlockClientDemo() {
+      const pin = document.getElementById('demoPinInput').value.trim().toUpperCase();
+      const box = document.getElementById('portalUnlockedBox');
+      if (pin === 'AMMAN2026' || pin === 'DEMO' || pin === 'VIP') {
+        box.style.display = 'block';
+        showToast('✨ Private Client Vault Authenticated & Unlocked!');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        showToast('❌ Invalid PIN. Please use code: AMMAN2026');
+      }
+    }
+
+    // 9. FAQ Accordion Toggle
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isActive = item.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // 10. Booking Form Submission & Toast
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const service = document.getElementById('sessionType').value;
+
+      showToast(`🎉 Thank you, ${name}! Your inquiry for ${service} has been received.`);
+      e.target.reset();
+    }
+
+    // Toast Notification Utility
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toastMsg');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4200);
+    }
+  </script>
+</body>
+</html>

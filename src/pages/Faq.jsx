@@ -1,5 +1,6 @@
 import React from "react";
 import { FAQS } from "../data/constants";
+import { ChevronDownIcon } from "../components/Icons";
 
 export default function Faq({ openIndex, onToggle }) {
   return (
@@ -11,10 +12,10 @@ export default function Faq({ openIndex, onToggle }) {
         </div>
         <div className="as-faq-list">
           {FAQS.map((f, i) => (
-            <div key={i} className="as-faq-item">
-              <button className="as-faq-q" onClick={() => onToggle(i)}>
+            <div key={i} className={`as-faq-item ${openIndex === i ? "open" : ""}`}>
+              <button className="as-faq-q" onClick={() => onToggle(i)} aria-expanded={openIndex === i}>
                 {f.q}
-                <span className="as-plus">{openIndex === i ? "−" : "+"}</span>
+                <span className="as-plus"><ChevronDownIcon size={18} /></span>
               </button>
               {openIndex === i && (
                 <div className="as-faq-a">
@@ -28,3 +29,4 @@ export default function Faq({ openIndex, onToggle }) {
     </section>
   );
 }
+

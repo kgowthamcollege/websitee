@@ -1,5 +1,6 @@
 import React from "react";
 import { UPLOAD_PRODUCT_OPTIONS } from "../data/constants";
+import { CheckIcon, CloseIcon, ImageIcon, SendIcon } from "../components/Icons";
 
 export default function UploadPage({
   fileInputRef,
@@ -9,6 +10,10 @@ export default function UploadPage({
   form,
   onFormChange,
   uploadDone,
+  uploadStatus,
+  uploadFallbackUrl,
+  uploadBusy,
+  photoUploadEnabled,
   onConfirm,
   onReset,
 }) {
@@ -18,13 +23,34 @@ export default function UploadPage({
         <div className="as-section-head">
           <div className="as-eyebrow">Upload your photos</div>
           <h2>Send Us Your Favourite Moments</h2>
-          <p>Upload your photos here, fill in your details, and confirm your order — we'll receive everything on WhatsApp and start working on your gift.</p>
+          <p>
+            {photoUploadEnabled
+              ? "Upload your photos and order details. They come straight to our studio — nothing else to send."
+              : "Upload your photos and order details. Your device will share them with WhatsApp when photo sharing is supported."}
+          </p>
         </div>
 
         {!uploadDone ? (
           <div>
-            <div className="as-upload-zone" onClick={() => fileInputRef.current?.click()}>
-              <p>Tap to select photos or drag & drop here</p>
+            <div
+              className="as-upload-zone"
+              role="button"
+              tabIndex={0}
+              onClick={() => fileInputRef.current?.click()}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                onFiles(Array.from(e.dataTransfer.files).filter((file) => /^image\/(jpeg|png|webp)$/.test(file.type)));
+              }}
+            >
+              <span className="as-upload-zone-icon"><ImageIcon size={28} strokeWidth={1.5} /></span>
+              <p><strong>Click to choose photos</strong> or drag and drop them here</p>
               <div className="as-sub">JPG, PNG, WEBP — up to 10 photos, 10 MB each</div>
             </div>
             <input
@@ -44,7 +70,7 @@ export default function UploadPage({
                 {photos.map((p, i) => (
                   <div key={i} className="as-upload-thumb">
                     <img src={p.url} alt="" />
-                    <button onClick={() => onRemovePhoto(i)}>✕</button>
+                    <button onClick={() => onRemovePhoto(i)} aria-label="Remove photo"><CloseIcon size={12} strokeWidth={2.4} /></button>
                   </div>
                 ))}
               </div>
@@ -91,22 +117,36 @@ export default function UploadPage({
               />
             </div>
 
-            <button className="as-upload-confirm-btn" onClick={onConfirm}>
-              ➤ Confirm &amp; Send to WhatsApp
+            <button className="as-upload-confirm-btn" onClick={onConfirm} disabled={uploadBusy}>
+              <SendIcon size={17} /> {uploadBusy ? "Uploading photos…" : photoUploadEnabled ? "Confirm & send" : "Confirm & send to WhatsApp"}
             </button>
             <div className="as-upload-note">
-              This will open WhatsApp with your order details pre-filled to <b>+91 86820 01729</b>. Please also
-              share your photos in the same chat — nothing sends without your confirmation.
+              {photoUploadEnabled
+                ? "Your photos and order details are sent directly to Amman Studios. We'll contact you on the phone number you enter."
+                : "Choose WhatsApp and the Amman Studios chat in your share sheet. If your browser opens a text-only WhatsApp link, attach the selected photos in that chat before sending."}
             </div>
+            {uploadStatus && (
+              <div className="as-upload-status" role="status">
+                {uploadStatus}
+                {uploadFallbackUrl && (
+                  <a href={uploadFallbackUrl} target="_blank" rel="noreferrer">Open WhatsApp order</a>
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <div className="as-upload-success">
-            <div className="as-check-circle">✓</div>
-            <h3>Order Sent!</h3>
-            <p>
-              Your order details have been sent to our WhatsApp. Please share your uploaded photos in the same
-              WhatsApp chat so we can start printing. We'll confirm receipt shortly!
-            </p>
+            <div className="as-check-circle"><CheckIcon size={30} strokeWidth={2.4} /></div>
+            <h3>{photoUploadEnabled ? "Order Received" : "Ready to Send"}</h3>
+            {photoUploadEnabled ? (
+              <p>
+                Your photos and order details have reached Amman Studios. We'll contact you shortly to confirm.
+              </p>
+            ) : (
+              <p>
+                Your device opened the share target with your order details and photos. If you selected WhatsApp, confirm the Amman Studios chat and tap Send.
+              </p>
+            )}
             <button className="as-btn-primary" style={{ marginTop: 20 }} onClick={onReset}>
               Upload Another Order
             </button>
@@ -116,3 +156,4 @@ export default function UploadPage({
     </section>
   );
 }
+

@@ -2,33 +2,275 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.token.admin == true;
+      return request.auth != null
+        && request.auth.uid == 'WhT8jBMYjkdafDXrz8BZPelpv6h1'
+        && request.auth.token.admin == true;
+    }
+
+    // The signed-in customer a saved order or enquiry belongs to.
+    function isOwner() {
+      return request.auth != null
+        && resource.data.uid == request.auth.uid;
+    }
+
+    function validOrder() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['customer', 'items', 'total', 'method', 'ts'])
+        && data.keys().hasOnly([
+          'customer', 'items', 'total', 'method', 'ts',
+          'photoNames', 'photoUrls', 'paymentReference', 'orderId',
+          'paymentId', 'signature', 'occasion', 'notes', 'uid'
+        ])
+        && data.customer is map
+        && data.items is list
+        && data.items.size() > 0
+        && data.items.size() <= 100
+        && (data.total is int || data.total is float)
+        && data.total >= 0
+        && data.total <= 10000000
+        && data.method is string
+        && data.method.size() > 0
+        && data.method.size() <= 80
+        && data.ts is int
+        && (!data.keys().hasAny(['photoNames'])
+          || (data.photoNames is list && data.photoNames.size() <= 10))
+        && (!data.keys().hasAny(['photoUrls'])
+          || (data.photoUrls is list && data.photoUrls.size() <= 10))
+        && (!data.keys().hasAny(['paymentReference'])
+          || (data.paymentReference is string && data.paymentReference.size() <= 200))
+        && (!data.keys().hasAny(['orderId'])
+          || (data.orderId is string && data.orderId.size() <= 200))
+        && (!data.keys().hasAny(['paymentId'])
+          || (data.paymentId is string && data.paymentId.size() <= 200))
+        && (!data.keys().hasAny(['signature'])
+          || (data.signature is string && data.signature.size() <= 500))
+        && (!data.keys().hasAny(['occasion'])
+          || (data.occasion is string && data.occasion.size() <= 200))
+        && (!data.keys().hasAny(['uid'])
+          || ((data.uid is string && data.uid.size() <= 128)
+            && (data.uid == ''
+              || (request.auth != null && data.uid == request.auth.uid))))
+        && (!data.keys().hasAny(['notes'])
+          || (data.notes is string && data.notes.size() <= 2000));
+    }
+
+    function validInquiry() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['name', 'phone', 'type', 'ts'])
+        && data.keys().hasOnly([
+          'name', 'phone', 'type', 'ts', 'product', 'email',
+          'bookingDate', 'eventDetails', 'location', 'uid'
+        ])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 120
+        && data.phone is string
+        && data.phone.size() >= 5
+        && data.phone.size() <= 30
+        && data.type is string
+        && data.type.size() > 0
+        && data.type.size() <= 120
+        && data.ts is int
+        && (!data.keys().hasAny(['email'])
+          || (data.email is string && data.email.size() <= 320))
+        && (!data.keys().hasAny(['bookingDate'])
+          || (data.bookingDate is string
+            && data.bookingDate.size() <= 10
+            && (data.bookingDate == '' || data.bookingDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))))
+        && (!data.keys().hasAny(['eventDetails'])
+          || (data.eventDetails is string && data.eventDetails.size() <= 2000))
+        && (!data.keys().hasAny(['location'])
+          || (data.location is string && data.location.size() <= 300))
+        && (!data.keys().hasAny(['product'])
+          || (data.product is string && data.product.size() <= 200))
+        && (!data.keys().hasAny(['uid'])
+          || ((data.uid is string && data.uid.size() <= 128)
+            && (data.uid == ''
+              || (request.auth != null && data.uid == request.auth.uid))));
+    }
+
+    // A customer may only mark their own booking or enquiry as cancelled.
+    function validInquiryCancel() {
+      return isOwner()
+        && resource.data.get('status', 'new') != 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'cancelledTs'])
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.cancelledTs is int;
     }
 
     match /orders/{orderId} {
-      allow create: if request.resource.data.keys().hasOnly([
-        'items', 'total', 'method', 'customer', 'occasion', 'notes', 'photoPaths', 'createdAt'
-      ])
-      && request.resource.data.items is list
-      && request.resource.data.items.size() > 0
-      && request.resource.data.total is number
-      && request.resource.data.total >= 0
-      && request.resource.data.method is string
-      && request.resource.data.createdAt == request.time;
-      allow read, update, delete: if isAdmin();
+      // Guests can submit orders from the current storefront. Signed-in customers can read
+      // their own orders (for their profile); only the admin can change or delete them.
+      allow create: if validOrder();
+      allow read: if isAdmin() || isOwner();
+      allow update, delete: if isAdmin();
+    }
+
+    // Public order status (no address or phone). Customers fetch one record by its order ID,
+    // but can't list them; a new record must start as "placed" and belong to a saved order.
+    function validTrackingCreate(trackingId) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['status', 'items', 'total', 'method', 'ts', 'updatedTs', 'history'])
+        && data.keys().hasOnly(['status', 'items', 'total', 'method', 'ts', 'updatedTs', 'history'])
+        && data.status == 'placed'
+        && data.items is list
+        && data.items.size() > 0
+        && data.items.size() <= 100
+        && (data.total is int || data.total is float)
+        && data.total >= 0
+        && data.total <= 10000000
+        && data.method is string
+        && data.method.size() <= 80
+        && data.ts is int
+        && data.updatedTs == data.ts
+        && data.history is list
+        && data.history.size() == 1
+        && exists(/databases/$(database)/documents/orders/$(trackingId));
+    }
+
+    // The customer who placed an order may cancel it while it is still only "placed".
+    function validCustomerCancel(trackingId) {
+      let data = request.resource.data;
+      return request.auth != null
+        && get(/databases/$(database)/documents/orders/$(trackingId)).data.get('uid', '') == request.auth.uid
+        && resource.data.status == 'placed'
+        && data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedTs', 'history', 'cancelledBy'])
+        && data.status == 'cancelled'
+        && data.cancelledBy == 'customer'
+        && data.updatedTs is int
+        && data.history is list
+        && data.history.size() == resource.data.history.size() + 1;
+    }
+
+    match /tracking/{trackingId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isAdmin() || validTrackingCreate(trackingId);
+      allow update: if isAdmin() || validCustomerCancel(trackingId);
+      allow delete: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll(['name', 'price', 'cat', 'image', 'ts'])
+        && request.resource.data.keys().hasOnly(['name', 'price', 'cat', 'image', 'ts'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 200
+        && (request.resource.data.price is int || request.resource.data.price is float)
+        && request.resource.data.price > 0
+        && request.resource.data.price <= 10000000
+        && request.resource.data.cat is string
+        && request.resource.data.cat.size() <= 100
+        && request.resource.data.image is string
+        && request.resource.data.image.size() <= 900000
+        && request.resource.data.ts is int;
+      allow delete: if isAdmin();
     }
 
     match /inquiries/{inquiryId} {
-      allow create: if request.resource.data.keys().hasOnly([
-        'name', 'phone', 'type', 'product', 'createdAt'
-      ])
-      && request.resource.data.name is string
-      && request.resource.data.name.size() > 0
-      && request.resource.data.phone is string
-      && request.resource.data.phone.size() > 0
-      && request.resource.data.type is string
-      && request.resource.data.createdAt == request.time;
-      allow read, update, delete: if isAdmin();
+      // Guests can submit enquiries. Signed-in customers can read and cancel their own;
+      // only the admin can otherwise manage them.
+      allow create: if validInquiry();
+      allow read: if isAdmin() || isOwner();
+      allow update: if isAdmin() || validInquiryCancel();
+      allow delete: if isAdmin();
+    }
+
+    // Devices of visitors who allowed notifications without signing in (new products and offers).
+    // Anyone can add their own device; only the admin (and the server) can read or remove them.
+    match /pushSubscribers/{tokenId} {
+      function validSubscriber() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['token', 'platform', 'updatedAt'])
+          && data.keys().hasOnly(['token', 'platform', 'updatedAt'])
+          && data.token is string
+          && data.token.size() >= 20
+          && data.token.size() <= 4096
+          && data.platform in ['web', 'android']
+          && data.updatedAt is timestamp;
+      }
+      allow create, update: if validSubscriber();
+      allow read, delete: if isAdmin();
+    }
+
+    // Offers and announcements sent from the admin panel; the server turns each into a notification.
+    match /announcements/{announcementId} {
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(['title', 'body', 'route', 'ts'])
+        && request.resource.data.keys().hasOnly(['title', 'body', 'route', 'ts'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 200
+        && request.resource.data.route in ['shop', 'home', 'categories', 'gallery', 'contact']
+        && request.resource.data.ts is int;
+      allow read, delete: if isAdmin();
+    }
+
+    // Photo gallery: anyone can view; only the admin adds or removes photos.
+    match /gallery/{photoId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll(['category', 'title', 'image', 'ts'])
+        && request.resource.data.keys().hasOnly(['category', 'title', 'image', 'ts'])
+        && request.resource.data.category is string
+        && request.resource.data.category.size() > 0
+        && request.resource.data.category.size() <= 60
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.image is string
+        && request.resource.data.image.size() > 0
+        && request.resource.data.image.size() <= 900000
+        && request.resource.data.ts is int;
+      allow delete: if isAdmin();
+    }
+
+    // Each customer's saved contact and delivery details, shown and edited on their profile.
+    match /users/{uid} {
+      function validProfile() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['name', 'phone', 'address', 'updatedAt'])
+          && data.keys().hasOnly(['name', 'phone', 'address', 'updatedAt'])
+          && data.name is string && data.name.size() <= 120
+          && data.phone is string && data.phone.size() <= 30
+          && data.address is string && data.address.size() <= 500
+          && data.updatedAt is int;
+      }
+
+      allow get: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid && validProfile();
+      allow list, delete: if isAdmin();
+    }
+
+    match /users/{uid}/deviceTokens/{tokenId} {
+      function validDeviceToken() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['uid', 'token', 'platform', 'updatedAt'])
+          && data.keys().hasOnly(['uid', 'token', 'platform', 'updatedAt'])
+          && data.uid == uid
+          && data.token is string
+          && data.token.size() >= 20
+          && data.token.size() <= 4096
+          && data.platform in ['web', 'android']
+          && data.updatedAt is timestamp;
+      }
+
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && validDeviceToken();
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && resource.data.uid == uid
+        && validDeviceToken();
+      allow get: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid);
+      allow list: if isAdmin();
+      allow delete: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid);
     }
   }
 }

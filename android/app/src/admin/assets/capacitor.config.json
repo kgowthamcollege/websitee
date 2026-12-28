@@ -1,0 +1,21 @@
+{
+  "appId": "com.amman.gifts.admin",
+  "appName": "Amman Admin",
+  "webDir": "dist",
+  "server": {
+    "url": "https://www.ammanstudiosgifts.com/admin",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
+    }
+  }
+}

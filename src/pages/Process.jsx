@@ -1,7 +1,17 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { PROCESS_STEPS, TESTIMONIALS } from "../data/constants";
 
 export default function Process() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % TESTIMONIALS.length);
+    }, 4200);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <>
       <section id="section-process" className="as-section as-section-dark">
@@ -22,18 +32,39 @@ export default function Process() {
         </div>
       </section>
 
-      <section className="as-section">
+      <section className="as-section as-section-review">
         <div className="as-wrap">
           <div className="as-section-head">
             <div className="as-eyebrow">Happy customers</div>
             <h2>What People Say</h2>
           </div>
-          <div className="as-testi-grid">
-            {TESTIMONIALS.map(([quote, name]) => (
-              <div key={name} className="as-testi-card">
-                <p>"{quote}"</p>
-                <div className="as-testi-name">— {name}</div>
-              </div>
+
+          <div className="as-review-carousel">
+            <div
+              className="as-review-track"
+              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            >
+              {TESTIMONIALS.map(([quote, name], index) => (
+                <div key={`${name}-${index}`} className="as-review-slide">
+                  <div className={`as-testi-card ${index === activeIndex ? "as-testi-card--featured" : ""}`}>
+                    <div className="as-testi-mark">“</div>
+                    <p className="as-testi-quote">{quote}</p>
+                    <div className="as-testi-name">— {name}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="as-review-nav" aria-label="Review navigation">
+            {TESTIMONIALS.map(([, name], index) => (
+              <button
+                key={`${name}-dot`}
+                type="button"
+                className={`as-review-dot ${index === activeIndex ? "active" : ""}`}
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show review ${index + 1}`}
+              />
             ))}
           </div>
         </div>
@@ -41,3 +72,4 @@ export default function Process() {
     </>
   );
 }
+

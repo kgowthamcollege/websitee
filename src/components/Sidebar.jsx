@@ -1,11 +1,11 @@
 import React from "react";
 import { NAV_LINKS, CATEGORIES } from "../data/constants";
 
-export default function Sidebar({ open, onClose, onNavClick, onCategoryClick }) {
+export default function Sidebar({ open, activeLink, onClose, onNavClick, onCategoryClick }) {
   return (
     <>
       {open && <div className="as-sidebar-overlay" onClick={onClose} />}
-      <div className={`as-sidebar-panel ${open ? "open" : ""}`}>
+      <div id="site-sidebar" className={`as-sidebar-panel ${open ? "open" : ""}`} aria-hidden={!open} inert={open ? undefined : ""}>
         <div className="as-sb-header">
           <div className="as-sb-logo-icon">A</div>
           <div className="as-sb-logo-text">
@@ -13,12 +13,13 @@ export default function Sidebar({ open, onClose, onNavClick, onCategoryClick }) 
             <small>Personalized Gifts</small>
           </div>
         </div>
-        <nav className="as-sb-nav">
+        <nav className="as-sb-nav" aria-label="Main navigation">
           {NAV_LINKS.map((l) => (
             <a
               key={l.id}
               href="#"
-              className="as-sb-link"
+              className={`as-sb-link ${activeLink === l.id ? "active" : ""}`}
+              aria-current={activeLink === l.id ? "page" : undefined}
               onClick={(e) => {
                 e.preventDefault();
                 onNavClick(l.id);

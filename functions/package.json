@@ -1,0 +1,15 @@
+{
+  "name": "amman-studios-gifts-functions",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "set-admin": "node set-admin.cjs"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}

@@ -1,5 +1,6 @@
 import React from "react";
-import { QUICK_REPLIES } from "../data/constants";
+import { QUICK_REPLIES, WHATSAPP_NUMBER } from "../data/constants";
+import { CloseIcon, SendIcon, WhatsAppIcon } from "./Icons";
 
 export default function ChatWidget({
   open,
@@ -11,9 +12,21 @@ export default function ChatWidget({
   onSend,
   onQuickReply,
 }) {
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Amman Studios, I want to know more about your gifts.")}`;
+
   return (
     <>
-      <button className="as-chat-fab" onClick={onOpen} aria-label="Chat with Amman AI">💬</button>
+      <div className="as-floating-actions">
+        <a
+          className="as-whatsapp-fab"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <WhatsAppIcon size={28} />
+        </a>
+      </div>
       {open && (
         <div className="as-chat-panel">
           <div className="as-chat-head-bar">
@@ -21,7 +34,7 @@ export default function ChatWidget({
               <h4>Amman AI</h4>
               <p>Gift ideas, orders & questions</p>
             </div>
-            <button onClick={onClose}>✕</button>
+            <button onClick={onClose} aria-label="Close chat"><CloseIcon size={18} /></button>
           </div>
           <div className="as-chat-body">
             {messages.map((m, i) => (
@@ -45,7 +58,7 @@ export default function ChatWidget({
                 if (e.key === "Enter") onSend();
               }}
             />
-            <button onClick={() => onSend()} aria-label="Send">➤</button>
+            <button onClick={() => onSend()} aria-label="Send"><SendIcon size={17} /></button>
           </div>
         </div>
       )}
