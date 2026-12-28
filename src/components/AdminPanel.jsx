@@ -183,6 +183,112 @@ function GalleryManager({ photos, onAdd, onDelete, cloudUploads }) {
 import { ORDER_STATUSES, statusLabel, trackingUrl } from "../data/tracking";
 
 // wa.me needs the number with its country code; Indian numbers are usually entered without one.
+// Admin: notification health for this phone or browser, plus a real test notification.
+const PERMISSION_TEXT = {
+  granted: ["ok", "Allowed"],
+  denied: ["bad", "Blocked — allow notifications for Amman Admin in Android Settings → Apps → Notifications"],
+  default: ["warn", "Not asked yet"],
+  unsupported: ["bad", "Not supported in this browser"],
+};
+const CHANNEL_TEXT = {
+  high: ["ok", "Orders, bookings & offers — high importance (pop-up and sound)"],
+  low: ["bad", "Turned down — in Android Settings → Notifications, set “Orders, bookings & offers” to Alert / Pop on screen"],
+  missing: ["warn", "Not created yet — allow notifications first"],
+  unknown: ["warn", "Could not read"],
+  "not-applicable": ["ok", "Not needed in a browser"],
+};
+const TEST_ERRORS = {
+  "admin-claim-missing": "The admin account is missing its admin claim on the server. Run the set-admin script again.",
+  "no-registered-devices": "No device is registered for the admin account yet. Allow notifications on this phone, wait a few seconds and press Refresh.",
+  "messaging/third-party-auth-error": "Firebase could not deliver to this browser (web push credentials).",
+  "messaging/mismatched-credential": "The device token belongs to a different Firebase project.",
+};
+
+function NotificationSettings({ onGetStatus, onAllow, onTest }) {
+  const [status, setStatus] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState(null);
+
+  async function refresh() {
+    try {
+      setStatus(await onGetStatus());
+    } catch (error) {
+      setStatus({ error: error.message });
+    }
+  }
+  useEffect(() => {
+    refresh();
+    // The token arrives a moment after registering, so look again shortly.
+    const timer = setTimeout(refresh, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  async function allow() {
+    await onAllow();
+    setTimeout(refresh, 2500);
+  }
+
+  async function test() {
+    setBusy(true);
+    setResult(null);
+    try {
+      const data = await onTest();
+      if (data.successCount > 0) {
+        setResult({ tone: "ok", text: `Sent to ${data.successCount} of ${data.deviceCount} device${data.deviceCount === 1 ? "" : "s"}. It should pop up on this phone within a few seconds.${data.removedTokens ? ` ${data.removedTokens} expired device${data.removedTokens === 1 ? " was" : "s were"} removed.` : ""}` });
+      } else {
+        const code = data.errors?.[0] || "unknown";
+        setResult({ tone: "bad", text: TEST_ERRORS[code] || `Firebase did not deliver it (${code}).${data.removedTokens ? " The expired device was removed; reopen the app to register again." : ""}` });
+      }
+    } catch (error) {
+      const code = error.code || "";
+      setResult({
+        tone: "bad",
+        text: code === "not-configured"
+          ? error.message
+          : code === "functions/not-found" || code === "functions/internal" || code === "functions/unavailable"
+          ? "The notification server is not reachable. Add FIREBASE_SERVICE_ACCOUNT in Vercel and redeploy (or deploy the Cloud Functions)."
+          : code === "functions/permission-denied" || code === "functions/unauthenticated"
+            ? "Only the verified admin account can send a test. Sign out and sign in again."
+            : `Could not send the test: ${error.message}`,
+      });
+    } finally {
+      setBusy(false);
+      refresh();
+    }
+  }
+
+  const rows = status && !status.error ? [
+    ["Device", ["ok", status.platform]],
+    ["Notification permission", PERMISSION_TEXT[status.permission] || ["warn", status.permission]],
+    ["FCM registration", status.registered ? ["ok", `Registered (token ${status.tokenPreview})`] : status.registrationError ? ["bad", `Failed: ${status.registrationError}`] : ["warn", "Not registered yet"]],
+    ["Token saved for admin alerts", status.savedFor && status.savedFor !== "guest" ? ["ok", "Saved to the admin account"] : status.saveError ? ["bad", `Could not save: ${status.saveError}`] : status.savedFor === "guest" ? ["warn", "Saved as a visitor only — sign in as admin"] : ["warn", "Not saved yet"]],
+    ["Notification channel", CHANNEL_TEXT[status.channel] || ["warn", status.channel]],
+  ] : [];
+
+  return (
+    <div className="as-admin-notify">
+      <p className="as-admin-notify-intro">Order, booking, payment and cancellation alerts are sent to every phone or browser where this admin account allowed notifications.</p>
+      {status?.error && <div className="as-admin-error">Could not read the notification status: {status.error}</div>}
+      <dl className="as-admin-notify-list">
+        {rows.map(([label, [tone, text]]) => (
+          <div key={label} className={`as-admin-notify-row is-${tone}`}>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="as-admin-notify-actions">
+        {status && status.permission !== "granted" && status.permission !== "unsupported" && (
+          <button type="button" className="as-admin-notify-primary" onClick={allow}>Allow notifications</button>
+        )}
+        <button type="button" className="as-admin-notify-primary" onClick={test} disabled={busy}>{busy ? "Sending…" : "Send test notification"}</button>
+        <button type="button" onClick={refresh}>Refresh</button>
+      </div>
+      {result && <div className={`as-admin-notify-result is-${result.tone}`} role="status">{result.text}</div>}
+    </div>
+  );
+}
+
 function whatsappNumber(phone) {
   const digits = (phone || "").replace(/\D/g, "");
   return digits.length === 10 ? `91${digits}` : digits;
@@ -271,8 +377,26 @@ export default function AdminPanel({
   onSendAnnouncement,
   photoUploadEnabled = false,
   onSignOut,
+  focus = null,
+  onFocusHandled,
+  onGetPushStatus,
+  onAllowNotifications,
+  onTestNotification,
 }) {
   const [page, setPage] = useState("overview");
+  const [highlighted, setHighlighted] = useState("");
+
+  // A tapped notification: show that order or booking (only once the admin is verified).
+  useEffect(() => {
+    if (!focus || !unlocked) return undefined;
+    setPage(focus.type === "order" ? "orders" : "enquiries");
+    setHighlighted(focus.id);
+    const timer = setTimeout(() => {
+      document.getElementById(`admin-${focus.type}-${focus.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      onFocusHandled?.();
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [focus, unlocked]);
   const emptyProduct = { name: "", price: "", cat: "", file: null };
   const [productForm, setProductForm] = useState(emptyProduct);
   const [productBusy, setProductBusy] = useState(false);
@@ -357,6 +481,7 @@ export default function AdminPanel({
                 ["products", "Products", products.length],
                 ["gallery", "Gallery", galleryPhotos.length],
                 ["enquiries", "Enquiries", inquiries.length],
+                ...(onGetPushStatus ? [["notifications", "Notifications"]] : []),
               ].map(([id, label, count]) => (
                 <button key={id} className={page === id ? "active" : ""} onClick={() => setPage(id)}>
                   <span>{label}</span>{count !== undefined && <span>{count}</span>}
@@ -366,7 +491,7 @@ export default function AdminPanel({
             <main className="as-admin-content">
               <div className="as-admin-page-heading">
                 <p className="as-eyebrow">Store management</p>
-                <h1>{{ overview: "Overview", orders: "Orders", products: "Products", gallery: "Photo gallery", enquiries: "Enquiries" }[page]}</h1>
+                <h1>{{ overview: "Overview", orders: "Orders", products: "Products", gallery: "Photo gallery", enquiries: "Enquiries", notifications: "Notification settings" }[page]}</h1>
               </div>
 
               {page === "overview" && (
@@ -380,6 +505,7 @@ export default function AdminPanel({
                     <button onClick={() => setPage("orders")}><strong>Recent orders</strong><span>View and review customer orders</span><b>{orders.length} total →</b></button>
                     <button onClick={() => setPage("enquiries")}><strong>Customer enquiries</strong><span>Review contact and custom-order requests</span><b>{inquiries.length} total →</b></button>
                     <button onClick={() => setPage("products")}><strong>Offers &amp; notifications</strong><span>Send an offer to everyone who allowed notifications</span><b>Send offer →</b></button>
+                    {onGetPushStatus && <button onClick={() => setPage("notifications")}><strong>Notification settings</strong><span>Check this phone and send a test alert</span><b>Open →</b></button>}
                     <button onClick={() => setPage("gallery")}><strong>Photo gallery</strong><span>Upload wedding, reception and birthday photos</span><b>{galleryPhotos.length} photos →</b></button>
                   </div>
                 </>
@@ -389,7 +515,7 @@ export default function AdminPanel({
                 <>
                   {orders.length === 0 && <div className="as-admin-empty">No orders yet.</div>}
                   {orders.map((order) => (
-                    <article key={order.id} className="as-admin-record">
+                    <article key={order.id} id={`admin-order-${order.id}`} className={`as-admin-record${highlighted === order.id ? " is-highlighted" : ""}`}>
                       <div className="as-admin-record-top">
                         <strong>{order.customer?.name || order.method}</strong>
                         <span className="as-admin-record-right">
@@ -472,7 +598,7 @@ export default function AdminPanel({
                 <>
                   {inquiries.length === 0 && <div className="as-admin-empty">No enquiries yet.</div>}
                   {inquiries.map((inquiry) => (
-                    <article key={inquiry.id} className="as-admin-record">
+                    <article key={inquiry.id} id={`admin-enquiry-${inquiry.id}`} className={`as-admin-record${highlighted === inquiry.id ? " is-highlighted" : ""}`}>
                       <div className="as-admin-record-top">
                         <strong>{inquiry.name}</strong>
                         <span className="as-admin-record-right">
@@ -492,6 +618,10 @@ export default function AdminPanel({
                     </article>
                   ))}
                 </>
+              )}
+
+              {page === "notifications" && onGetPushStatus && (
+                <NotificationSettings onGetStatus={onGetPushStatus} onAllow={onAllowNotifications} onTest={onTestNotification} />
               )}
 
               {message && <div className="as-admin-error">{message}</div>}

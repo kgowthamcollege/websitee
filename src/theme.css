@@ -1171,3 +1171,23 @@ input::placeholder,textarea::placeholder{color:#A8A29E;}
 .as-admin-offer-preview div{display:flex;flex-direction:column;gap:2px;min-width:0;}
 .as-admin-offer-preview strong{font-size:14px;}
 .as-admin-offer-preview small{font-size:12.5px;color:rgba(255,255,255,.75);}
+
+/* Admin: notification settings page and the record opened from a tapped notification */
+.as-admin-notify{max-width:720px;}
+.as-admin-notify-intro{margin:0 0 16px;color:var(--muted,#6b625b);font-size:14px;line-height:1.5;}
+.as-admin-notify-list{margin:0 0 18px;display:grid;gap:8px;}
+.as-admin-notify-row{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line,#e8e1da);border-left:4px solid #b9b1a9;border-radius:10px;background:#fff;}
+.as-admin-notify-row dt{font-weight:600;font-size:14px;}
+.as-admin-notify-row dd{margin:0;font-size:14px;line-height:1.45;overflow-wrap:anywhere;}
+.as-admin-notify-row.is-ok{border-left-color:#2f8f5b;}
+.as-admin-notify-row.is-warn{border-left-color:#d49a1f;}
+.as-admin-notify-row.is-bad{border-left-color:#c8402f;}
+.as-admin-notify-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.as-admin-notify-actions button{height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line,#e8e1da);background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+.as-admin-notify-actions .as-admin-notify-primary{background:#C84B30;border-color:#C84B30;color:#fff;}
+.as-admin-notify-actions button:disabled{opacity:.6;cursor:progress;}
+.as-admin-notify-result{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45;}
+.as-admin-notify-result.is-ok{background:#e8f5ee;color:#1d6b42;}
+.as-admin-notify-result.is-bad{background:#fbeae7;color:#9a2f20;}
+.as-admin-record.is-highlighted{outline:2px solid #C84B30;outline-offset:2px;scroll-margin-top:80px;}
+@media (max-width:560px){.as-admin-notify-row{grid-template-columns:1fr;gap:4px;}}

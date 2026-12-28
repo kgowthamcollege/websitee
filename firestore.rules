@@ -246,6 +246,11 @@ service cloud.firestore {
       allow list, delete: if isAdmin();
     }
 
+    // Server-only: records which trigger events already sent a notification (prevents duplicates).
+    match /notificationEvents/{eventId} {
+      allow read, write: if false;
+    }
+
     match /users/{uid}/deviceTokens/{tokenId} {
       function validDeviceToken() {
         let data = request.resource.data;

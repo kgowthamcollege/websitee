@@ -3,7 +3,7 @@ import { BackCircleIcon } from "./components/Icons";
 import { getIdTokenResult, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { addDoc, arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, setDoc } from "firebase/firestore";
 import { auth, db } from "./firebase";
-import { askNotificationPermission, notificationPermission, registerWebPushNotifications } from "./data/pushNotifications";
+import { askNotificationPermission, getPushDiagnostics, notifyAdminDevices, notificationPermission, registerWebPushNotifications, sendAdminTestNotification, unlinkDeviceToken } from "./data/pushNotifications";
 import { Capacitor } from "@capacitor/core";
 import { googleErrorMessage, hasGoogleProvider, isGoogleCancel, linkGoogleToCurrentUser, signInWithGoogle as firebaseSignInWithGoogle } from "./data/googleAuth";
 
@@ -69,6 +69,7 @@ async function saveOrder(order, files = []) {
     ts: Date.now(),
   };
   const saved = await addDoc(collection(db, "orders"), record);
+  notifyAdminDevices("order", saved.id);
   // The public tracking record is written separately so a failure here never loses the order.
   try {
     await setDoc(doc(db, "tracking", saved.id), trackingRecord(record));
@@ -93,6 +94,7 @@ async function saveInquiry(inquiry) {
     ts: Date.now(),
   };
   const saved = await addDoc(collection(db, "inquiries"), record);
+  notifyAdminDevices("inquiry", saved.id);
   return saved.id;
 }
 
@@ -308,6 +310,9 @@ export default function App() {
 
   const [adminOpen, setAdminOpen] = useState(() => window.location.pathname.replace(/\/+$/, "") === "/admin");
   const [adminUser, setAdminUser] = useState(null);
+  // Set when an admin notification is tapped: the admin panel opens that order or booking
+  // once the admin sign-in is verified (also when the tap started the app).
+  const [adminFocus, setAdminFocus] = useState(null);
   const [adminEmail, setAdminEmail] = useState("");
   const [adminPw, setAdminPw] = useState("");
   const [adminError, setAdminError] = useState(false);
@@ -378,8 +383,13 @@ export default function App() {
         });
       },
       onAction: ({ notification }) => {
-        if (notification.data?.route === "admin" && adminUser?.uid === authenticatedUid) {
+        const data = notification.data || {};
+        if (data.route === "admin") {
+          // The panel shows its sign-in screen first if the admin is not verified yet.
           setAdminOpen(true);
+          const orderId = typeof data.adminOrderId === "string" && /^[A-Za-z0-9]+$/.test(data.adminOrderId) ? data.adminOrderId : "";
+          const inquiryId = typeof data.adminInquiryId === "string" && /^[A-Za-z0-9]+$/.test(data.adminInquiryId) ? data.adminInquiryId : "";
+          setAdminFocus(orderId ? { type: "order", id: orderId, at: Date.now() } : inquiryId ? { type: "enquiry", id: inquiryId, at: Date.now() } : null);
           return;
         }
         const orderId = notification.data?.orderId;
@@ -395,8 +405,11 @@ export default function App() {
     };
 
     // In the apps, signing in shows the "Allow notifications?" prompt; the website asks via the Allow card.
-    const registration = registerWebPushNotifications(authenticatedUid || null, handlers, {
-      ask: Capacitor.isNativePlatform() && Boolean(authenticatedUid),
+    // The admin account's devices (which get order alerts) are saved only after the admin
+    // sign-in and claim are verified; until then the device registers as a guest.
+    const pushUid = authenticatedUid === ADMIN_UID ? (adminUser?.uid === ADMIN_UID ? ADMIN_UID : null) : authenticatedUid || null;
+    const registration = registerWebPushNotifications(pushUid, handlers, {
+      ask: Capacitor.isNativePlatform() && Boolean(pushUid),
     });
 
     registration
@@ -550,6 +563,7 @@ export default function App() {
   }
 
   async function signOutOfGoogle() {
+    await unlinkDeviceToken(auth.currentUser?.uid);
     await signOut(auth);
     setSavedProfile(null);
     setCustomerDetails(null);
@@ -1817,7 +1831,15 @@ export default function App() {
         onDeleteGalleryPhoto={deleteGalleryPhoto}
         onSendAnnouncement={sendAnnouncement}
         photoUploadEnabled={photoUploadEnabled}
-        onSignOut={() => signOut(auth)}
+        focus={adminFocus}
+        onFocusHandled={() => setAdminFocus(null)}
+        onGetPushStatus={getPushDiagnostics}
+        onAllowNotifications={allowNotifications}
+        onTestNotification={sendAdminTestNotification}
+        onSignOut={async () => {
+          await unlinkDeviceToken(auth.currentUser?.uid);
+          await signOut(auth);
+        }}
       />
     </div>
   );

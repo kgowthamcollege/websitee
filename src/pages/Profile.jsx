@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { arrayUnion, collection, doc, getDoc, getDocs, query, updateDoc, where } from "firebase/firestore";
 import { db } from "../firebase";
+import { notifyAdminDevices } from "../data/pushNotifications";
 import { WHATSAPP_NUMBER, currency } from "../data/constants";
 import { statusLabel } from "../data/tracking";
 import { ArrowRightIcon, ChevronLeftIcon, PhoneIcon, MapPinIcon } from "../components/Icons";
@@ -210,6 +211,7 @@ export default function Profile({ user, details, onSaveDetails, onSignOut, onTra
         updatedTs: now,
         history: arrayUnion({ status: "cancelled", ts: now }),
       });
+      notifyAdminDevices("order-cancelled", order.id);
       await refresh();
       setMessage("Your order has been cancelled. If you already paid, we'll contact you about the refund.");
     } catch (error) {
@@ -225,6 +227,7 @@ export default function Profile({ user, details, onSaveDetails, onSignOut, onTra
     setMessage("");
     try {
       await updateDoc(doc(db, "inquiries", booking.id), { status: "cancelled", cancelledTs: Date.now() });
+      notifyAdminDevices("inquiry-cancelled", booking.id);
       await refresh();
       setMessage("Your booking request has been cancelled.");
     } catch (error) {
