@@ -36,8 +36,7 @@ npm run android:open   # opens Android Studio
 In Android Studio:
 - **Run on a phone:** connect the phone with USB debugging on, then press ▶ Run.
 - **Make an APK to share:** Build → Build App Bundle(s) / APK(s) → **Build APK(s)**.
-- **Play Store:** Build → **Generate Signed App Bundle / APK** → Android App Bundle, create an
-  upload key (keep it safe — you need it for every update), then upload the `.aab` to Play Console.
+- **Play Store:** see "Play Store bundle (.aab)" below.
 
 ## Privacy policy (Play Console)
 
@@ -47,6 +46,21 @@ after a website deploy, with no new APK. In Play Console → App content, use:
 - **Data safety → account deletion link:** `https://www.ammanstudiosgifts.com/privacy#delete`
 
 If you start collecting something new or add analytics, update the policy and its date too.
+
+## Play Store bundle (.aab)
+
+1. For every update, raise `versionCode` by 1 in `android/app/build.gradle` (and change `versionName`).
+2. Build the signed customer app (Java 21, as in "Two apps" below):
+   ```bash
+   npm run android:sync
+   cd android
+   gradlew bundleCustomerRelease
+   ```
+3. Upload `android/app/build/outputs/bundle/customerRelease/app-customer-release.aab` to Play Console.
+
+The upload key and its password are in `amman-studios-keys` in the Windows user folder, and
+`android/keystore.properties` points to it. Neither is in git: keep a private backup of that folder.
+Google sign-in needs the SHA-1 of both the upload key and Play's **App signing key** in Firebase.
 
 ## Good to know
 
