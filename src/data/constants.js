@@ -77,6 +77,7 @@ export const NAV_LINKS = [
   { id: "contact", label: "Contact" },
   { id: "track", label: "Track Order" },
   { id: "profile", label: "My Orders & Profile" },
+  { id: "privacy", label: "Privacy & Cookies" },
 ];
 
 export const PROCESS_STEPS = [

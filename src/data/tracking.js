@@ -1,3 +1,5 @@
+import { getOptional, setOptional } from "./cookieConsent";
+
 // Order tracking: each order gets a public `tracking/{orderId}` record holding only
 // its status, items and total (never the customer's address or phone), which anyone
 // with the order ID can read. The admin moves it through ORDER_STEPS.
@@ -43,10 +45,10 @@ export function parseOrderId(text) {
 
 const RECENT_KEY = "amman-studios-orders";
 
-// Orders placed on this device, newest first, so customers can track them without the ID.
+// Orders placed on this device (kept after the visit only with cookie consent), newest first, so customers can track them without the ID.
 export function recentOrderIds() {
   try {
-    const ids = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    const ids = JSON.parse(getOptional(RECENT_KEY) || "[]");
     return Array.isArray(ids) ? ids : [];
   } catch {
     return [];
@@ -56,7 +58,7 @@ export function recentOrderIds() {
 export function rememberOrder(orderId) {
   try {
     const ids = [orderId, ...recentOrderIds().filter((id) => id !== orderId)].slice(0, 20);
-    localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+    setOptional(RECENT_KEY, JSON.stringify(ids));
   } catch {
     // Tracking by ID still works without storage.
   }

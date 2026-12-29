@@ -39,6 +39,15 @@ In Android Studio:
 - **Play Store:** Build → **Generate Signed App Bundle / APK** → Android App Bundle, create an
   upload key (keep it safe — you need it for every update), then upload the `.aab` to Play Console.
 
+## Privacy policy (Play Console)
+
+The policy and cookie choice are part of the website (`src/pages/Privacy.jsx`), so the app shows them
+after a website deploy, with no new APK. In Play Console → App content, use:
+- **Privacy policy:** `https://www.ammanstudiosgifts.com/privacy`
+- **Data safety → account deletion link:** `https://www.ammanstudiosgifts.com/privacy#delete`
+
+If you start collecting something new or add analytics, update the policy and its date too.
+
 ## Good to know
 
 - **Offline:** with no internet the app shows a "You're offline" screen with a Try again button

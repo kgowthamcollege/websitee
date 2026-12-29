@@ -17,6 +17,8 @@ import AdminPanel from "./components/AdminPanel";
 import Footer from "./components/Footer";
 import GoogleSignIn from "./components/GoogleSignIn";
 import NotifyPrompt from "./components/NotifyPrompt";
+import CookieBanner from "./components/CookieBanner";
+import PrivacyNote from "./components/PrivacyNote";
 
 import Home, { CategoryStrip, CorporatePromo } from "./pages/Home";
 import Shop from "./pages/Shop";
@@ -28,13 +30,15 @@ import Faq from "./pages/Faq";
 import Contact from "./pages/Contact";
 import TrackOrder from "./pages/TrackOrder";
 import Profile from "./pages/Profile";
+import Privacy from "./pages/Privacy";
 
 import { HOME_CATEGORIES, PRODUCTS, UPI_ID, WHATSAPP_NUMBER, currency, findCategory } from "./data/constants";
 import { rememberOrder, trackingRecord, trackingUrl } from "./data/tracking";
+import { getOptional, setOptional, useCookieChoice } from "./data/cookieConsent";
 
 const USER_KEY = "amman-studios-user";
 const ADMIN_UID = "WhT8jBMYjkdafDXrz8BZPelpv6h1";
-const PAGE_TITLES = { gallery: "Photo gallery", about: "About us", wishlist: "Your wishlist", upload: "Upload photos", process: "How it works", faq: "FAQ", contact: "Contact", track: "Track order", profile: "Your profile" };
+const PAGE_TITLES = { gallery: "Photo gallery", about: "About us", wishlist: "Your wishlist", upload: "Upload photos", process: "How it works", faq: "FAQ", contact: "Contact", track: "Track order", profile: "Your profile", privacy: "Privacy & cookies" };
 const NOTIFICATION_ROUTES = ["home", "shop", "categories", "gallery", "about", "upload", "process", "faq", "contact"];
 
 function getAdminAuthorizationError(user, claims) {
@@ -50,6 +54,7 @@ function getAdminAuthorizationError(user, claims) {
 function initialPage() {
   const pushRoute = new URLSearchParams(window.location.search).get("pushRoute");
   if (NOTIFICATION_ROUTES.includes(pushRoute)) return pushRoute;
+  if (isPrivacyPath()) return "privacy";
   return trackIdFromPath() === null ? "home" : "track";
 }
 
@@ -84,6 +89,10 @@ async function saveOrder(order, files = []) {
 function trackIdFromPath() {
   const match = window.location.pathname.match(/^\/track(?:\/([A-Za-z0-9]+))?\/?$/);
   return match ? match[1] || "" : null;
+}
+
+function isPrivacyPath() {
+  return /^\/privacy\/?$/.test(window.location.pathname);
 }
 
 async function saveInquiry(inquiry) {
@@ -235,7 +244,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [activeDockItem, setActiveDockItem] = useState(() => {
     const initial = initialPage();
-    return initial === "shop" || initial === "categories" ? "shop" : initial === "upload" ? "upload" : initial === "track" ? "" : "home";
+    return initial === "shop" || initial === "categories" ? "shop" : initial === "upload" ? "upload" : initial === "track" || initial === "privacy" ? "" : "home";
   });
   const [trackId, setTrackId] = useState(() => trackIdFromPath() || "");
   // Set after checkout so the customer sees their order ID and a link to track it.
@@ -273,17 +282,19 @@ export default function App() {
   const [selectedFrame, setSelectedFrame] = useState(null);
   const [activeCategory, setActiveCategory] = useState(HOME_CATEGORIES[0].id);
   const [searchNotice, setSearchNotice] = useState("");
-  // Saved in the browser so hearts survive a page refresh.
+  const cookieChoice = useCookieChoice();
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
+  // Saved in the browser (if the visitor accepts optional cookies) so hearts survive a page refresh.
   const [wishlist, setWishlist] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("wishlist") || "[]");
+      const saved = JSON.parse(getOptional("wishlist") || "[]");
       return Array.isArray(saved) ? saved : [];
     } catch {
       return [];
     }
   });
   useEffect(() => {
-    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    setOptional("wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
 
   const [photos, setPhotos] = useState([]);
@@ -517,14 +528,19 @@ export default function App() {
       if (id !== null) {
         setTrackId(id);
         setCurrentPage("track");
+      } else if (isPrivacyPath()) {
+        setCurrentPage("privacy");
+      } else {
+        setCurrentPage((page) => (page === "privacy" ? "home" : page));
       }
     };
     window.addEventListener("popstate", syncAdminRoute);
     return () => window.removeEventListener("popstate", syncAdminRoute);
   }, []);
 
-  // Leaving the tracking page drops its /track URL so a reload doesn't reopen it.
+  // Leaving the tracking or privacy page drops its URL so a reload doesn't reopen it.
   useEffect(() => {
+    if (currentPage !== "privacy" && isPrivacyPath()) window.history.replaceState({}, "", "/");
     if (currentPage !== "track" && trackIdFromPath() !== null) window.history.replaceState({}, "", "/");
   }, [currentPage]);
 
@@ -655,6 +671,7 @@ export default function App() {
     }
 
     const page = target === "featured" ? "shop" : target;
+    if (page === "privacy" && !isPrivacyPath()) window.history.pushState({}, "", "/privacy");
     setSidebarOpen(false);
     setActiveDockItem(page === "shop" || page === "categories" ? "shop" : page === "upload" || page === "profile" ? page : "");
     setCurrentPage(page);
@@ -856,12 +873,14 @@ export default function App() {
             <p>Sign in with your Google account to see your orders, track deliveries and save your delivery details.</p>
             <GoogleSignIn user={null} onSignIn={signInWithGoogle} large />
             <small className="as-signin-fine">We only use your name and email to manage your orders.</small>
+            <PrivacyNote>See how we handle your information:</PrivacyNote>
             <button type="button" className="ap-orders-signin-track" onClick={() => openTracking()}>
               Have an order ID? Track it without signing in
             </button>
           </div>
         </div>
       ),
+      privacy: <Privacy onCookieSettings={() => setCookieSettingsOpen(true)} />,
       track: (
         <TrackOrder
           key={trackId}
@@ -1567,7 +1586,13 @@ export default function App() {
   return (
     <div className="as-app">
       <Splash hidden={splashHidden} onDone={hideSplash} />
-      <NotifyPrompt hidden={!splashHidden || adminOpen} onAllow={allowNotifications} />
+      <NotifyPrompt hidden={!splashHidden || adminOpen || !cookieChoice || cookieSettingsOpen} onAllow={allowNotifications} />
+      <CookieBanner
+        hidden={!splashHidden || adminOpen || chatOpen}
+        reopened={cookieSettingsOpen}
+        onDone={() => setCookieSettingsOpen(false)}
+        onPrivacy={() => navigate("privacy")}
+      />
 
       {pushNotice && (
         <div className="as-push-notice" role="status" aria-live="polite">
@@ -1638,7 +1663,7 @@ export default function App() {
         renderSectionPage(currentPage)
       )}
 
-      <Footer onLogoClick={goHome} onNavClick={navigate} onCategoryClick={chooseCategory} />
+      <Footer onLogoClick={goHome} onNavClick={navigate} onCategoryClick={chooseCategory} onCookieSettings={() => setCookieSettingsOpen(true)} />
 
       <BottomNav
         cartCount={cartCount}
@@ -1761,6 +1786,7 @@ export default function App() {
                 Next, sign in with Google and we'll add this to your cart.
               </p>
             )}
+            <PrivacyNote>We use these details to process and deliver your order.</PrivacyNote>
             {cartSignInError && <p className="as-google-error" role="alert">{cartSignInError}</p>}
             <div className="as-customer-modal-actions">
               <button type="button" onClick={cancelCustomerDetails}>Cancel</button>

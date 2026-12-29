@@ -1,10 +1,14 @@
 import React from "react";
 import { STUDIO_ADDRESS } from "../data/constants";
 import { ClockIcon, MapPinIcon, PhoneIcon } from "../components/Icons";
+import PrivacyNote from "../components/PrivacyNote";
+import { useCookieChoice } from "../data/cookieConsent";
 
 const MAP_QUERY = encodeURIComponent(STUDIO_ADDRESS);
 
 export default function Contact({ form, onFormChange, onSubmit }) {
+  // The embedded map can set Google cookies, so it loads only once they are accepted.
+  const showMap = useCookieChoice() === "all";
   return (
     <section id="section-contact" className="as-section">
       <div className="as-wrap">
@@ -38,12 +42,16 @@ export default function Contact({ form, onFormChange, onSubmit }) {
             rel="noreferrer"
             aria-label="Open Amman Studios in Google Maps"
           >
-            <iframe
-              title="Amman Studios location"
-              src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+            {showMap ? (
+              <iframe
+                title="Amman Studios location"
+                src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            ) : (
+              <span className="as-map-off"><MapPinIcon size={26} /> Tap to see the studio on Google Maps</span>
+            )}
           </a>
           <a
             className="as-map-link"
@@ -111,6 +119,7 @@ export default function Contact({ form, onFormChange, onSubmit }) {
           />
           <button onClick={onSubmit}>Send booking / enquiry</button>
           <div className="as-form-note">Your details are saved and the studio is notified. WhatsApp also opens with your details pre-filled for confirmation.</div>
+          <PrivacyNote>See how we handle your information:</PrivacyNote>
         </div>
       </div>
     </section>

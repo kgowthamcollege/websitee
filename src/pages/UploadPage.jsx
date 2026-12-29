@@ -1,4 +1,5 @@
 import React from "react";
+import PrivacyNote from "../components/PrivacyNote";
 import { UPLOAD_PRODUCT_OPTIONS } from "../data/constants";
 import { CheckIcon, CloseIcon, ImageIcon, SendIcon } from "../components/Icons";
 
@@ -125,6 +126,7 @@ export default function UploadPage({
                 ? "Your photos and order details are sent directly to Amman Studios. We'll contact you on the phone number you enter."
                 : "Choose WhatsApp and the Amman Studios chat in your share sheet. If your browser opens a text-only WhatsApp link, attach the selected photos in that chat before sending."}
             </div>
+            <PrivacyNote>Send only photos you have permission to use.</PrivacyNote>
             {uploadStatus && (
               <div className="as-upload-status" role="status">
                 {uploadStatus}

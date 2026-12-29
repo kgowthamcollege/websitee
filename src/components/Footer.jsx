@@ -12,6 +12,7 @@ const HELP_LINKS = [
   ["process", "How it works"],
   ["faq", "FAQ"],
   ["contact", "Contact & bookings"],
+  ["privacy", "Privacy & cookie policy"],
 ];
 
 function FooterLink({ onClick, children }) {
@@ -30,7 +31,7 @@ function FooterLink({ onClick, children }) {
   );
 }
 
-export default function Footer({ onLogoClick, onNavClick, onCategoryClick }) {
+export default function Footer({ onLogoClick, onNavClick, onCategoryClick, onCookieSettings }) {
   return (
     <footer className="as-footer">
       <div className="ap-wrap as-footer-grid">
@@ -64,6 +65,7 @@ export default function Footer({ onLogoClick, onNavClick, onCategoryClick }) {
           <h4>Help</h4>
           <ul>
             {HELP_LINKS.map(([id, label]) => <FooterLink key={id} onClick={() => onNavClick(id)}>{label}</FooterLink>)}
+            <FooterLink onClick={onCookieSettings}>Cookie settings</FooterLink>
           </ul>
         </div>
 
