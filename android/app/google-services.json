@@ -15,11 +15,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "321976624558-18mqfkpkghtvuaa13t89k9cs5oahsh2a.apps.googleusercontent.com",
+          "client_id": "321976624558-erus218p38dkl1magphviagu0pljuepl.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.amman.gifts",
-            "certificate_hash": "7413f9827d4ac8d404915ef62fb34d0e250e6944"
+            "certificate_hash": "7e701c5335bad7c42734fdf3999ac8d1865bdf2b"
           }
         },
         {
