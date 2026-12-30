@@ -1,36 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { currency } from "../data/constants";
 import { galleryCategoryNames } from "../pages/Gallery";
-import { BellIcon, CartIcon, ChatIcon, GiftIcon, HomeIcon, ImageIcon, RupeeIcon } from "./Icons";
+import { BellIcon, CartIcon, ChatIcon, GiftIcon, HomeIcon, ImageIcon } from "./Icons";
+import { AdminOrders, AdminOverview, AdminProducts, EMPTY_PRODUCT } from "./AdminPages";
 
 const PAGE_ICONS = { overview: HomeIcon, orders: CartIcon, products: GiftIcon, gallery: ImageIcon, enquiries: ChatIcon, notifications: BellIcon };
-
-// A number that counts up to its value, and on to the new one when it changes.
-function CountUp({ value, format = String }) {
-  const [shown, setShown] = useState(0);
-  const shownRef = useRef(0);
-  useEffect(() => {
-    const show = (n) => {
-      shownRef.current = n;
-      setShown(n);
-    };
-    const from = shownRef.current;
-    if (from === value || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      show(value);
-      return undefined;
-    }
-    const start = performance.now();
-    let frame;
-    const tick = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 900));
-      show(t === 1 ? value : Math.round(from + (value - from) * (1 - (1 - t) ** 3)));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [value]);
-  return format(shown);
-}
 
 // The page menu, with a highlight that slides to the chosen page.
 function AdminNav({ items, page, onSelect }) {
@@ -72,70 +45,6 @@ function AdminNav({ items, page, onSelect }) {
         );
       })}
     </nav>
-  );
-}
-
-// Admin: send an offer or announcement as a notification to everyone who allowed notifications.
-const OFFER_LINKS = [
-  ["shop", "Shop page"],
-  ["home", "Home page"],
-  ["categories", "Categories"],
-  ["gallery", "Photo gallery"],
-  ["contact", "Contact page"],
-];
-
-function OfferSender({ onSend }) {
-  const empty = { title: "", body: "", route: "shop" };
-  const [form, setForm] = useState(empty);
-  const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState("");
-
-  async function submit(event) {
-    event.preventDefault();
-    if (!form.title.trim() || !form.body.trim()) {
-      setNote("Add a title and a message.");
-      return;
-    }
-    if (!window.confirm(`Send "${form.title.trim()}" to everyone who allowed notifications?`)) return;
-    setBusy(true);
-    setNote("Sending…");
-    try {
-      await onSend(form);
-      setForm(empty);
-      setNote("Sent. Customers who allowed notifications will get it in a few seconds.");
-    } catch (error) {
-      setNote(`Could not send: ${error.message}`);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <form className="as-admin-product-form as-admin-offer-form" onSubmit={submit}>
-      <h2>Send an offer to customers</h2>
-      <p className="as-admin-record-meta">
-        Goes as a notification to every phone and browser that allowed notifications. New products you add below are announced automatically.
-      </p>
-      <label>Title ({80 - form.title.length} left)
-        <input type="text" maxLength={80} placeholder="e.g. Pongal offer: 20% off photo mugs" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-      </label>
-      <label>Message ({200 - form.body.length} left)
-        <textarea maxLength={200} rows={3} placeholder="e.g. Order before 15 Jan and get free gift wrapping." value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} />
-      </label>
-      <label>Opens when tapped
-        <select value={form.route} onChange={(e) => setForm({ ...form, route: e.target.value })}>
-          {OFFER_LINKS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-        </select>
-      </label>
-      {(form.title || form.body) && (
-        <div className="as-admin-offer-preview" aria-label="Preview">
-          <span>🔔</span>
-          <div><strong>{form.title || "Title"}</strong><small>{form.body || "Message"}</small></div>
-        </div>
-      )}
-      <button type="submit" disabled={busy}>{busy ? "Sending…" : "Send notification"}</button>
-      {note && <div className="as-admin-record-meta">{note}</div>}
-    </form>
   );
 }
 
@@ -253,9 +162,6 @@ function GalleryManager({ photos, onAdd, onDelete, cloudUploads }) {
     </>
   );
 }
-import { ORDER_STATUSES, statusLabel, trackingUrl } from "../data/tracking";
-
-// wa.me needs the number with its country code; Indian numbers are usually entered without one.
 // Admin: notification health for this phone or browser, plus a real test notification.
 const PERMISSION_TEXT = {
   granted: ["ok", "Allowed"],
@@ -363,65 +269,6 @@ function NotificationSettings({ onGetStatus, onAllow, onTest }) {
   );
 }
 
-function whatsappNumber(phone) {
-  const digits = (phone || "").replace(/\D/g, "");
-  return digits.length === 10 ? `91${digits}` : digits;
-}
-
-function OrderStatusEditor({ order, tracking, onSave }) {
-  const [status, setStatus] = useState(tracking?.status || "placed");
-  const [note, setNote] = useState(tracking?.note || "");
-  const [saveNote, setSaveNote] = useState("");
-
-  // Keep the form in step when the status changes from another device.
-  useEffect(() => {
-    setStatus(tracking?.status || "placed");
-    setNote(tracking?.note || "");
-  }, [tracking?.status, tracking?.note]);
-
-  async function save() {
-    setSaveNote("Saving…");
-    try {
-      await onSave(order, status, note);
-      setSaveNote("Saved — the customer sees this on their tracking page.");
-    } catch (error) {
-      setSaveNote(`Could not save: ${error.message}`);
-    }
-  }
-
-  const phone = whatsappNumber(order.customer?.phone);
-  const customerMessage = `Hi${order.customer?.name ? ` ${order.customer.name}` : ""}! Your Amman Studios order is now: ${statusLabel(status)}.${note.trim() ? ` ${note.trim()}` : ""}\nTrack it here: ${trackingUrl(order.id)}`;
-
-  return (
-    <div className="as-admin-status">
-      <label>
-        Status
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
-          {ORDER_STATUSES.map((s) => <option key={s} value={s}>{statusLabel(s)}</option>)}
-        </select>
-      </label>
-      <label>
-        Note for the customer
-        <input type="text" value={note} maxLength={300} placeholder="e.g. Shipped via DTDC, AWB 1234567890" onChange={(e) => setNote(e.target.value)} />
-      </label>
-      <div className="as-admin-status-actions">
-        <button type="button" onClick={save}>Update status</button>
-        {phone && (
-          <a href={`https://wa.me/${phone}?text=${encodeURIComponent(customerMessage)}`} target="_blank" rel="noreferrer">Tell customer on WhatsApp</a>
-        )}
-        <a href={trackingUrl(order.id)} target="_blank" rel="noreferrer">Open tracking page</a>
-      </div>
-      {saveNote && <div className="as-admin-record-meta">{saveNote}</div>}
-    </div>
-  );
-}
-
-// Cloudinary serves variants of an uploaded photo when options are added after
-// "/upload/": a small thumbnail, or "fl_attachment" for the full-size download.
-function photoVariant(url, options) {
-  return url.replace("/upload/", `/upload/${options}/`);
-}
-
 export default function AdminPanel({
   open,
   onClose,
@@ -458,45 +305,42 @@ export default function AdminPanel({
   onTestNotification,
 }) {
   const [page, setPage] = useState("overview");
-  const [highlighted, setHighlighted] = useState("");
+  // The order or enquiry opened from a notification or the overview: { id, at }.
+  const [highlighted, setHighlighted] = useState(null);
+  // Set by overview shortcuts: the order status to show.
+  const [orderFilter, setOrderFilter] = useState("");
+  const [productForm, setProductForm] = useState(EMPTY_PRODUCT);
+
+  function scrollToRecord(type, id) {
+    return setTimeout(() => document.getElementById(`admin-${type}-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+  }
+
+  // `target` is an order status for the orders page, or the id of a form on the products page.
+  function openPage(id, target = "") {
+    setHighlighted(null);
+    setOrderFilter(target);
+    setPage(id);
+    document.querySelector(".as-admin-screen")?.scrollTo({ top: 0, behavior: "instant" });
+    if (id === "products" && target) setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+  }
+
+  function openRecord(type, id) {
+    setPage(type === "order" ? "orders" : "enquiries");
+    setHighlighted({ id, at: Date.now() });
+    scrollToRecord(type, id);
+  }
 
   // A tapped notification: show that order or booking (only once the admin is verified).
   useEffect(() => {
     if (!focus || !unlocked) return undefined;
     setPage(focus.type === "order" ? "orders" : "enquiries");
-    setHighlighted(focus.id);
+    setHighlighted({ id: focus.id, at: focus.at });
     const timer = setTimeout(() => {
       document.getElementById(`admin-${focus.type}-${focus.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
       onFocusHandled?.();
     }, 150);
     return () => clearTimeout(timer);
   }, [focus, unlocked]);
-  const emptyProduct = { name: "", price: "", cat: "", file: null };
-  const [productForm, setProductForm] = useState(emptyProduct);
-  const [productBusy, setProductBusy] = useState(false);
-  const [productNote, setProductNote] = useState("");
-  const [fileInputKey, setFileInputKey] = useState(0);
-
-  async function submitProduct(event) {
-    event.preventDefault();
-    if (!productForm.name.trim() || !(Number(productForm.price) > 0)) {
-      setProductNote("Enter a product name and a price above zero.");
-      return;
-    }
-    setProductBusy(true);
-    setProductNote("Adding product…");
-    try {
-      await onAddProduct(productForm);
-      setProductForm(emptyProduct);
-      setFileInputKey((k) => k + 1);
-      setProductNote("Product added — it is now live in the store.");
-    } catch (error) {
-      setProductNote(`Could not add the product: ${error.message}`);
-    } finally {
-      setProductBusy(false);
-    }
-  }
-
   if (!open) return null;
 
   return (
@@ -550,7 +394,7 @@ export default function AdminPanel({
           <div className="as-admin-layout">
             <AdminNav
               page={page}
-              onSelect={(id) => { setPage(id); document.querySelector(".as-admin-screen")?.scrollTo({ top: 0, behavior: "instant" }); }}
+              onSelect={(id) => openPage(id)}
               items={[
                 ["overview", "Overview"],
                 ["orders", "Orders", orders.length],
@@ -569,99 +413,15 @@ export default function AdminPanel({
               </div>
 
               {page === "overview" && (
-                <>
-                  <div className="as-admin-stats">
-                    <div className="as-admin-stat"><i><CartIcon size={20} /></i><div className="as-num"><CountUp value={orders.length} /></div><div className="as-lbl">Orders</div></div>
-                    <div className="as-admin-stat"><i><RupeeIcon size={20} /></i><div className="as-num"><CountUp value={orders.reduce((total, order) => total + (order.total || 0), 0)} format={currency} /></div><div className="as-lbl">Total revenue</div></div>
-                    <div className="as-admin-stat"><i><ChatIcon size={20} /></i><div className="as-num"><CountUp value={inquiries.length} /></div><div className="as-lbl">Enquiries</div></div>
-                  </div>
-                  <div className="as-admin-overview-links">
-                    <button onClick={() => setPage("orders")}><strong>Recent orders</strong><span>View and review customer orders</span><b>{orders.length} total →</b></button>
-                    <button onClick={() => setPage("enquiries")}><strong>Customer enquiries</strong><span>Review contact and custom-order requests</span><b>{inquiries.length} total →</b></button>
-                    <button onClick={() => setPage("products")}><strong>Offers &amp; notifications</strong><span>Send an offer to everyone who allowed notifications</span><b>Send offer →</b></button>
-                    {onGetPushStatus && <button onClick={() => setPage("notifications")}><strong>Notification settings</strong><span>Check this phone and send a test alert</span><b>Open →</b></button>}
-                    <button onClick={() => setPage("gallery")}><strong>Photo gallery</strong><span>Upload wedding, reception and birthday photos</span><b>{galleryPhotos.length} photos →</b></button>
-                  </div>
-                </>
+                <AdminOverview orders={orders} inquiries={inquiries} tracking={tracking} onOpen={openPage} onOpenRecord={openRecord} showNotifications={Boolean(onGetPushStatus)} />
               )}
 
               {page === "orders" && (
-                <>
-                  {orders.length === 0 && <div className="as-admin-empty">No orders yet.</div>}
-                  {orders.map((order) => (
-                    <article key={order.id} id={`admin-order-${order.id}`} className={`as-admin-record${highlighted === order.id ? " is-highlighted" : ""}`}>
-                      <div className="as-admin-record-top">
-                        <strong>{order.customer?.name || order.method}</strong>
-                        <span className="as-admin-record-right">
-                          <span key={tracking[order.id]?.status || "placed"} className={`ap-status ap-status-${tracking[order.id]?.status || "placed"}`}>{statusLabel(tracking[order.id]?.status || "placed")}</span>
-                          <strong>{currency(order.total || 0)}</strong>
-                        </span>
-                      </div>
-                      <div className="as-admin-record-detail"><strong>Order ID:</strong> {order.id}</div>
-                      {tracking[order.id]?.status === "cancelled" && tracking[order.id]?.cancelledBy === "customer" && (
-                        <div className="as-admin-record-detail"><strong>Cancelled by the customer</strong> from their profile.</div>
-                      )}
-                      {order.customer?.phone && <div className="as-admin-record-detail"><strong>Phone:</strong> {order.customer.phone}</div>}
-                      {order.customer?.email && <div className="as-admin-record-detail"><strong>Email:</strong> <a href={`mailto:${order.customer.email}`}>{order.customer.email}</a></div>}
-                      {order.customer?.address && <div className="as-admin-record-detail"><strong>Delivery address:</strong> {order.customer.address}</div>}
-                      {/^https:\/\/www\.google\.com\/maps\?q=/.test(order.customer?.location || "") && <div className="as-admin-record-detail"><strong>Location:</strong> <a href={order.customer.location} target="_blank" rel="noreferrer">Open in Google Maps</a></div>}
-                      <div className="as-admin-record-detail"><strong>Items:</strong> {(order.items || []).map((item) => `${item.name} × ${item.qty}`).join(", ")}</div>
-                      {order.occasion && <div className="as-admin-record-detail"><strong>Occasion:</strong> {order.occasion}</div>}
-                      {order.notes && <div className="as-admin-record-detail"><strong>Notes:</strong> {order.notes}</div>}
-                      {order.photoUrls?.length > 0 && (
-                        <div className="as-admin-record-detail">
-                          <strong>Photos ({order.photoUrls.length}):</strong>
-                          <div className="as-admin-photos">
-                            {order.photoUrls.map((url, i) => (
-                              <div key={url} className="as-admin-photo">
-                                <a href={url} target="_blank" rel="noreferrer" title="Open full size">
-                                  <img src={photoVariant(url, "c_fill,w_240,h_240")} alt={`Customer photo ${i + 1}`} loading="lazy" />
-                                </a>
-                                <a className="as-admin-photo-download" href={photoVariant(url, "fl_attachment")}>Download</a>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                      <div className="as-admin-record-meta">{order.method} · {new Date(order.ts).toLocaleString("en-IN")}</div>
-                      <OrderStatusEditor order={order} tracking={tracking[order.id]} onSave={onUpdateStatus} />
-                    </article>
-                  ))}
-                  <button className="as-admin-clear" onClick={onClearOrders}>Clear all orders and enquiries</button>
-                </>
+                <AdminOrders orders={orders} tracking={tracking} initialFilter={orderFilter} highlighted={highlighted} onUpdateStatus={onUpdateStatus} onClear={onClearOrders} />
               )}
 
               {page === "products" && (
-                <>
-                  {onSendAnnouncement && <OfferSender onSend={onSendAnnouncement} />}
-                  <h2 className="as-admin-subheading">Add a product</h2>
-                  <form className="as-admin-product-form" onSubmit={submitProduct}>
-                    <label>Product name
-                      <input type="text" value={productForm.name} onChange={(e) => setProductForm({ ...productForm, name: e.target.value })} />
-                    </label>
-                    <label>Price (₹)
-                      <input type="number" min="1" step="1" value={productForm.price} onChange={(e) => setProductForm({ ...productForm, price: e.target.value })} />
-                    </label>
-                    <label>Category (optional)
-                      <input type="text" placeholder="e.g. Drinkware" value={productForm.cat} onChange={(e) => setProductForm({ ...productForm, cat: e.target.value })} />
-                    </label>
-                    <label>Product image
-                      <input key={fileInputKey} type="file" accept="image/*" onChange={(e) => setProductForm({ ...productForm, file: e.target.files[0] || null })} />
-                    </label>
-                    {productForm.file && <img className="as-admin-product-preview" src={URL.createObjectURL(productForm.file)} alt="Selected product" />}
-                    <button type="submit" disabled={productBusy}>{productBusy ? "Adding…" : "Add to store"}</button>
-                    {productNote && <div className="as-admin-record-meta">{productNote}</div>}
-                  </form>
-
-                  {products.length === 0 && <div className="as-admin-empty">No products added from here yet. The built-in products always show in the store.</div>}
-                  {products.map((product) => (
-                    <div key={product.id} className="as-admin-product-row">
-                      {product.image ? <img src={product.image} alt="" loading="lazy" /> : <span className="as-admin-product-noimg" />}
-                      <div><strong>{product.name}</strong><small>{product.cat} · {currency(product.price)}</small></div>
-                      <button onClick={() => onDeleteProduct(product)}>Remove</button>
-                    </div>
-                  ))}
-                </>
+                <AdminProducts products={products} form={productForm} onFormChange={setProductForm} onAdd={onAddProduct} onDelete={onDeleteProduct} onSendOffer={onSendAnnouncement} />
               )}
 
               {page === "gallery" && (
@@ -672,7 +432,7 @@ export default function AdminPanel({
                 <>
                   {inquiries.length === 0 && <div className="as-admin-empty">No enquiries yet.</div>}
                   {inquiries.map((inquiry) => (
-                    <article key={inquiry.id} id={`admin-enquiry-${inquiry.id}`} className={`as-admin-record${highlighted === inquiry.id ? " is-highlighted" : ""}`}>
+                    <article key={inquiry.id} id={`admin-enquiry-${inquiry.id}`} className={`as-admin-record${highlighted?.id === inquiry.id ? " is-highlighted" : ""}`}>
                       <div className="as-admin-record-top">
                         <strong>{inquiry.name}</strong>
                         <span className="as-admin-record-right">
