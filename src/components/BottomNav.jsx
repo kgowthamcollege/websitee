@@ -23,17 +23,20 @@ export default function BottomNav({ cartCount, activeItem, user, onHome, onShop,
 
   return (
     <nav className="as-bottom-nav" aria-label="Mobile navigation">
-      {/* A sunken slot that slides under whichever item is active. */}
+      {/* The bubble that glides to the active item; its key restarts the hop on every move. */}
       <span
         className={`as-bnav-slot ${activeIndex < 0 ? "hidden" : ""}`}
-        style={{ "--idx": Math.max(activeIndex, 0) }}
+        style={{ "--idx": Math.max(activeIndex, 0), "--count": items.length }}
         aria-hidden="true"
-      />
+      >
+        <span key={activeIndex} className="as-bnav-bubble" />
+      </span>
       {items.map(({ id, label, icon: Icon, onClick }) => {
         const active = activeItem === id;
         return (
           <button
             key={id}
+            data-item={id}
             className={`as-bnav-item ${active ? "active" : ""}`}
             onClick={onClick}
             aria-label={
@@ -48,7 +51,7 @@ export default function BottomNav({ cartCount, activeItem, user, onHome, onShop,
           >
             <span className="as-bnav-icon">
               <Icon size={21} strokeWidth={1.9} />
-              {id === "cart" && cartCount > 0 && <span className="as-bnav-badge">{cartCount}</span>}
+              {id === "cart" && cartCount > 0 && <span key={cartCount} className="as-bnav-badge">{cartCount > 99 ? "99+" : cartCount}</span>}
             </span>
             <span className="as-bnav-label">{label}</span>
           </button>

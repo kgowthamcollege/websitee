@@ -409,16 +409,6 @@ input::placeholder,textarea::placeholder{color:#A8A29E;}
 .as-sb-cat-link:hover .as-sb-cat-dot{border-color:var(--brand);background:var(--brand);box-shadow:none;}
 .as-sb-footer{border-top:1px solid var(--line);color:var(--muted);}
 
-/* ---------- Mobile tab bar (flat) ---------- */
-.as-bottom-nav{left:0;right:0;bottom:0;width:auto;min-height:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:0;border:0;border-top:1px solid var(--line);border-radius:0;background:rgba(255,255,255,.97);box-shadow:0 -4px 20px rgba(28,25,23,.06);transform:none;backdrop-filter:blur(12px);}
-.as-bnav-slot{display:none;}
-.as-bnav-item{min-height:52px;border-radius:10px;color:var(--muted);perspective:none;}
-.as-bnav-icon,.as-bnav-item:hover .as-bnav-icon,.as-bnav-item:active .as-bnav-icon,.as-bnav-item.active .as-bnav-icon{width:auto;height:26px;background:none;box-shadow:none;color:inherit;transform:none;animation:none;}
-.as-bnav-item.active{color:var(--brand);}
-.as-bnav-item.active .as-bnav-label{color:var(--brand);font-weight:600;translate:none;}
-.as-bnav-label{font-size:11px;font-weight:500;}
-.as-bnav-badge{top:-4px;right:-9px;background:var(--brand);box-shadow:none;}
-
 /* ---------- Floating chat buttons ---------- */
 .as-whatsapp-fab,.as-chat-fab{width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);transition:transform .2s,background .2s;}
 .as-whatsapp-fab{background:#25D366;}
@@ -708,8 +698,6 @@ input::placeholder,textarea::placeholder{color:#A8A29E;}
 .as-customer-modal-actions button:disabled{opacity:.7;cursor:wait;}
 
 /* Bottom menu: the signed-in customer's photo on the Profile button */
-.as-bnav-avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;}
-.as-bnav-item.active .as-bnav-avatar{box-shadow:0 0 0 2px var(--brand);}
 
 /* ===================== Shop page motion ===================== */
 @keyframes ap-rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
@@ -1457,3 +1445,41 @@ input::placeholder,textarea::placeholder{color:#A8A29E;}
   .as-adm-products{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (prefers-reduced-motion:reduce){.as-admin-screen *{animation:none !important;transition:none !important;}}
+
+/* ---------- Bottom menu (phones, tablets and the app) ----------
+   A coral bubble glides to the active button and hops as it lands, while that button's icon
+   rises into it with its own small movement. */
+@keyframes as-bnav-enter{from{transform:translateY(130%);}to{transform:none;}}
+@keyframes as-bnav-hop{0%{transform:scale(.72,.72);}35%{transform:translateY(-9px) scale(.92,1.1);}65%{transform:translateY(2px) scale(1.1,.92);}100%{transform:none;}}
+@keyframes as-bnav-burst{from{opacity:.55;transform:scale(.8);}to{opacity:0;transform:scale(1.75);}}
+@keyframes as-bnav-bounce{0%,100%{transform:none;}35%{transform:translateY(-6px);}70%{transform:translateY(2px);}}
+@keyframes as-bnav-swing{0%,100%{transform:none;}25%{transform:rotate(-16deg);}55%{transform:rotate(13deg);}80%{transform:rotate(-6deg);}}
+@keyframes as-bnav-launch{0%{transform:none;opacity:1;}40%{transform:translateY(-16px);opacity:0;}41%{transform:translateY(14px);opacity:0;}100%{transform:none;opacity:1;}}
+@keyframes as-bnav-roll{0%{transform:translateX(-14px) rotate(-14deg);}60%{transform:translateX(4px) rotate(6deg);}100%{transform:none;}}
+@keyframes as-bnav-pop{0%{transform:scale(.3);}60%{transform:scale(1.35);}100%{transform:none;}}
+.as-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:250;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -6px 24px rgba(28,25,23,.12);animation:as-bnav-enter .6s cubic-bezier(.2,.9,.3,1) backwards;}
+.as-bnav-item{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;height:52px;padding:5px 0 0;border:0;border-radius:14px;background:none;color:var(--muted);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.as-bnav-icon{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:26px;transition:transform .45s cubic-bezier(.3,1.5,.5,1),color .25s;}
+.as-bnav-icon svg{display:block;}
+.as-bnav-label{font-size:11px;font-weight:500;line-height:1.3;transition:color .25s;}
+.as-bnav-item:active .as-bnav-icon{transform:scale(.82);}
+.as-bnav-item.active .as-bnav-icon{color:#fff;transform:translateY(-16px);}
+.as-bnav-item.active .as-bnav-label{color:var(--brand-hover);font-weight:600;}
+.as-bnav-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;}
+.as-bnav-slot{position:absolute;left:6px;top:-18px;display:flex;justify-content:center;width:calc((100% - 12px) / var(--count));pointer-events:none;transform:translateX(calc(var(--idx) * 100%));transition:transform .5s cubic-bezier(.3,1.25,.4,1),opacity .2s;}
+.as-bnav-slot.hidden{opacity:0;}
+.as-bnav-bubble{position:relative;width:52px;height:52px;border:5px solid #fff;border-radius:50%;background:linear-gradient(150deg,#E2694D,var(--brand));background-clip:padding-box;box-shadow:0 -5px 10px rgba(28,25,23,.07);animation:as-bnav-hop .6s ease-out;}
+.as-bnav-bubble::after{content:"";position:absolute;inset:0;border:3px solid var(--brand);border-radius:50%;opacity:0;animation:as-bnav-burst .6s .2s ease-out;}
+.as-bnav-item.active svg,.as-bnav-item.active .as-bnav-avatar{animation:as-bnav-bounce .6s .12s ease-out;}
+.as-bnav-item.active[data-item="shop"] svg,.as-bnav-item.active[data-item="chat"] svg{animation-name:as-bnav-swing;}
+.as-bnav-item.active[data-item="upload"] svg{animation-name:as-bnav-launch;}
+.as-bnav-item.active[data-item="cart"] svg{animation-name:as-bnav-roll;}
+.as-bnav-badge{position:absolute;top:-5px;right:1px;display:flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:2px solid #fff;border-radius:999px;background:var(--brand);color:#fff;font-size:10px;font-weight:700;line-height:1;animation:as-bnav-pop .45s ease-out;}
+.as-bnav-item.active .as-bnav-badge{background:var(--ink);}
+.as-bnav-avatar{width:25px;height:25px;border-radius:50%;object-fit:cover;}
+/* The desktop header already has search, wishlist and cart. */
+@media (min-width:1101px){.as-bottom-nav{display:none;}}
+@media (prefers-reduced-motion:reduce){
+  .as-bottom-nav,.as-bnav-bubble,.as-bnav-bubble::after,.as-bnav-badge,.as-bnav-item.active[data-item] svg,.as-bnav-item.active .as-bnav-avatar{animation:none;}
+  .as-bnav-slot,.as-bnav-icon,.as-bnav-label{transition:none;}
+}
