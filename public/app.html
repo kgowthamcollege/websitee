@@ -28,6 +28,8 @@
     .steps { margin: 26px 0; padding: 20px 20px 20px 42px; border-radius: 16px; background: #fff; text-align: left; font-size: 15px; }
     .steps li + li { margin-top: 10px; }
     a { color: #A93D25; }
+    .started-note { display: none; margin-top: 18px; padding: 12px 16px; border-radius: 12px; background: #E7F4EC; color: #14532D; font-weight: 600; }
+    .started .started-note { display: block; }
     .ios-only, .ios .android-only { display: none; }
     .ios .ios-only { display: block; }
   </style>
@@ -35,6 +37,18 @@
     // iPads report themselves as Macs, but Macs have no touch screen.
     if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
       document.documentElement.classList.add("ios");
+    }
+    // Scanning the QR code on an Android phone starts the download straight away, once per visit,
+    // so reloading or coming back to this page doesn't download it again.
+    if (/Android/.test(navigator.userAgent)) {
+      window.addEventListener("load", function () {
+        try {
+          if (sessionStorage.getItem("app-download-started")) return;
+          sessionStorage.setItem("app-download-started", "1");
+        } catch (error) { /* storage blocked: still start the download */ }
+        document.documentElement.classList.add("started");
+        setTimeout(function () { window.location.href = "/downloads/amman-studios-gifts.apk"; }, 600);
+      });
     }
   </script>
 </head>
@@ -44,12 +58,14 @@
     <h1>Get our app</h1>
     <div class="android-only">
       <p>Order personalised photo gifts and track them from your phone.</p>
+      <p class="started-note" role="status">Your download is starting. Tap Download if your phone asks.</p>
       <a class="btn" href="/downloads/amman-studios-gifts.apk" download>Download for Android</a>
       <p class="small">Free, about 11 MB</p>
       <ol class="steps">
-        <li>Tap <strong>Download for Android</strong>. If nothing happens, open this page in Chrome.</li>
-        <li>Open the downloaded file.</li>
+        <li>If the download doesn't start, tap <strong>Download for Android</strong>, or open this page in Chrome.</li>
+        <li>When it finishes, open the downloaded file.</li>
         <li>If your phone asks, allow your browser to install apps, then tap <strong>Install</strong>.</li>
+        <li>Open <strong>Amman Studios Gifts</strong> and start shopping.</li>
       </ol>
     </div>
     <div class="ios-only">
