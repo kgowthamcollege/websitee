@@ -23,10 +23,10 @@ export default function BottomNav({ cartCount, activeItem, user, onHome, onShop,
 
   return (
     <nav className="as-bottom-nav" aria-label="Mobile navigation">
-      {/* The highlight that slides behind the active item's icon. */}
+      {/* A sunken slot that slides under whichever item is active. */}
       <span
         className={`as-bnav-slot ${activeIndex < 0 ? "hidden" : ""}`}
-        style={{ "--idx": Math.max(activeIndex, 0), "--count": items.length }}
+        style={{ "--idx": Math.max(activeIndex, 0) }}
         aria-hidden="true"
       />
       {items.map(({ id, label, icon: Icon, onClick }) => {
@@ -47,8 +47,8 @@ export default function BottomNav({ cartCount, activeItem, user, onHome, onShop,
             aria-pressed={id === "cart" || id === "chat" ? active : undefined}
           >
             <span className="as-bnav-icon">
-              <Icon size={22} strokeWidth={active ? 2.2 : 1.8} />
-              {id === "cart" && cartCount > 0 && <span key={cartCount} className="as-bnav-badge">{cartCount > 99 ? "99+" : cartCount}</span>}
+              <Icon size={21} strokeWidth={1.9} />
+              {id === "cart" && cartCount > 0 && <span className="as-bnav-badge">{cartCount}</span>}
             </span>
             <span className="as-bnav-label">{label}</span>
           </button>

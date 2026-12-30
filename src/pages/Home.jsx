@@ -1,13 +1,16 @@
-import React, { useRef, useState } from "react";
-import { HERO_SLIDES, HOME_CATEGORIES, PRODUCTS, currency } from "../data/constants";
+import React, { useEffect, useState } from "react";
+import { HERO_SLIDES, HOME_CATEGORIES } from "../data/constants";
 import {
   ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   GiftIcon,
+  HeartIcon,
   LockIcon,
   PrinterIcon,
   TruckIcon,
-  UploadIcon,
 } from "../components/Icons";
+const SLIDE_MS = 6000;
 
 // Every claim here comes from the studio's own delivery and payment details.
 const TRUST_POINTS = [
@@ -54,74 +57,65 @@ export function CategoryStrip({ activeCategory, onCategoryClick }) {
   );
 }
 
-// The banner. Each slide moves on when its tab's progress bar finishes filling (see .ap-hero-tab in
-// theme.css), so pausing the bar (hover, keyboard focus) pauses the slides, and people who prefer
-// reduced motion only change slides themselves.
-function Hero({ onShopClick, onUploadClick, onCategoryClick }) {
+export default function Home({ activeCategory, onCategoryClick, notice, onShopClick, onUploadClick, onNavigate }) {
   const [slide, setSlide] = useState(0);
-  const touchStart = useRef(null);
+
+  // Restarting the timer on every change keeps a manual click from being followed by an instant auto-advance.
+  useEffect(() => {
+    const t = setTimeout(() => setSlide((s) => (s + 1) % HERO_SLIDES.length), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [slide]);
+
   const go = (delta) => setSlide((s) => (s + delta + HERO_SLIDES.length) % HERO_SLIDES.length);
 
-  function endSwipe(event) {
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (!start) return;
-    const dx = event.changedTouches[0].clientX - start.x;
-    const dy = event.changedTouches[0].clientY - start.y;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
-  }
-
-  return (
-    <header
-      id="section-home"
-      className="ap-hero"
-      onTouchStart={(e) => { touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
-      onTouchEnd={endSwipe}
-    >
-      {HERO_SLIDES.map((s, i) => {
-        const Heading = i === 0 ? "h1" : "h2";
-        const product = PRODUCTS.find((p) => p.id === s.product);
-        return (
-          <div key={s.tab} className={`ap-slide ${i === slide ? "active" : ""}`} aria-hidden={i !== slide}>
-            <div className="ap-hero-content">
-              <p className="ap-hero-eyebrow">{s.eyebrow}</p>
-              <Heading className="ap-hero-title">
-                <span>{s.line1}</span> <span className="ap-hero-accent">{s.line2}</span>
-              </Heading>
-              <p className="ap-hero-sub">{s.sub}</p>
-              <div className="ap-hero-ctas">
-                <button type="button" className="ap-btn ap-btn-primary" onClick={() => (s.category ? onCategoryClick(s.category) : onShopClick())}>
-                  {s.cta} <ArrowRightIcon size={17} strokeWidth={2} />
-                </button>
-                <button type="button" className="ap-btn ap-btn-ghost" onClick={onUploadClick}>
-                  <UploadIcon size={17} strokeWidth={2} /> Upload photo
-                </button>
-              </div>
-            </div>
-            <div className="ap-hero-art">
-              <img src={s.image} alt={s.alt} style={{ objectPosition: s.focus }} />
-              {product && <p className="ap-hero-price">{product.name} <strong>{currency(product.price)}</strong></p>}
-            </div>
-          </div>
-        );
-      })}
-      <div className="ap-hero-tabs" role="group" aria-label="Choose a slide">
-        {HERO_SLIDES.map((s, i) => (
-          <button type="button" key={s.tab} className={`ap-hero-tab ${i === slide ? "active" : ""}`} aria-pressed={i === slide} onClick={() => setSlide(i)}>
-            <span className="ap-hero-bar"><i onAnimationEnd={() => go(1)} /></span>
-            {s.tab}
-          </button>
-        ))}
-      </div>
-    </header>
-  );
-}
-
-export default function Home({ activeCategory, onCategoryClick, notice, onShopClick, onUploadClick, onNavigate }) {
   return (
     <div className="ap-home">
       <div className="ap-wrap ap-hero-wrap">
-        <Hero onShopClick={onShopClick} onUploadClick={onUploadClick} onCategoryClick={onCategoryClick} />
+        <header id="section-home" className="ap-hero">
+          {HERO_SLIDES.map((s, i) => (
+            <div key={s.image} className={`ap-slide ${i === slide ? "active" : ""}`} aria-hidden={i !== slide}>
+              <div className="ap-slide-art" style={{ backgroundImage: `url(${s.image})` }} />
+              {s.note && (
+                <p className="ap-hero-note">
+                  More than a gift — it's a memory <HeartIcon size={16} strokeWidth={1.8} />
+                </p>
+              )}
+              <div className="ap-hero-content">
+                <p className="ap-hero-eyebrow">{s.eyebrow}</p>
+                <h1>
+                  <span className="ap-hero-l1">{s.line1}</span>{" "}
+                  <span className="ap-hero-l2">{s.line2}</span>
+                </h1>
+                <p className="ap-hero-sub">{s.sub}</p>
+                <div className="ap-hero-ctas">
+                  <button className="ap-btn ap-btn-primary" onClick={onShopClick} tabIndex={i === slide ? 0 : -1}>
+                    Shop now <ArrowRightIcon size={17} strokeWidth={2} />
+                  </button>
+                  <button className="ap-btn ap-btn-ghost" onClick={onUploadClick} tabIndex={i === slide ? 0 : -1}>
+                    Upload your photo
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+
+          <button className="ap-hero-arrow prev" aria-label="Previous slide" onClick={() => go(-1)}>
+            <ChevronLeftIcon size={18} />
+          </button>
+          <button className="ap-hero-arrow next" aria-label="Next slide" onClick={() => go(1)}>
+            <ChevronRightIcon size={18} />
+          </button>
+          <div className="ap-hero-dots">
+            {HERO_SLIDES.map((s, i) => (
+              <button
+                key={s.image}
+                className={i === slide ? "active" : ""}
+                aria-label={`Go to slide ${i + 1}`}
+                onClick={() => setSlide(i)}
+              />
+            ))}
+          </div>
+        </header>
       </div>
 
       <section className="ap-wrap ap-trust" aria-label="Why shop with us">

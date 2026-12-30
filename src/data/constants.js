@@ -128,14 +128,11 @@ export const HOME_NAV_LINKS = [
   { id: "profile", label: "My Orders" },
 ];
 
-// `tab` is the slide's name in the picker, `category` where its button goes (the whole shop if
-// missing), `product` the one whose name and price show on the photo, `focus` the part of the
-// photo to keep when it is cropped.
 export const HERO_SLIDES = [
-  { tab: "All gifts", image: "/assets/ui/hero-1.jpg", alt: "Photo mug, wooden frame, keychain and heart lamp printed with a couple's photos", focus: "57% 50%", eyebrow: "Turn your memories into", line1: "Beautiful", line2: "Photo Gifts", sub: "Personalised gifts for every special moment, made in our Chennai studio.", cta: "Shop all gifts" },
-  { tab: "Mugs", image: "/assets/photo-mug.jpeg", alt: "White mug printed with a couple's photo", eyebrow: "Start every morning with", line1: "Your Own", line2: "Photo Mug", sub: "Printed in-house and delivered in 48 hours within Chennai.", cta: "Shop mugs", category: "mugs", product: "mug" },
-  { tab: "Cushions", image: "/assets/cushion-mug-combo.jpeg", alt: "Photo cushion and matching mug", focus: "50% 40%", eyebrow: "Make every corner feel like", line1: "Home with", line2: "Photo Cushions", sub: "Soft, washable covers with your favourite faces.", cta: "Shop cushions", category: "cushions", product: "cushion" },
-  { tab: "Hampers", image: "/assets/hamper-box-opening.jpeg", alt: "Gift hamper with a framed portrait, photo cards and a keychain", focus: "50% 12%", eyebrow: "Surprise someone with", line1: "Curated", line2: "Gift Hampers", sub: "Gift-wrapped on request for birthdays and anniversaries.", cta: "Shop gift sets", category: "giftsets" },
+  { image: "/assets/ui/hero-1.jpg", eyebrow: "Turn Your Memories Into", line1: "Beautiful", line2: "Photo Gifts", sub: "Personalized gifts for every special moment", note: true },
+  { image: "/assets/photo-mug.jpeg", eyebrow: "Start Every Morning With", line1: "Your Own", line2: "Photo Mug", sub: "Printed in-house in Chennai, delivered in 48 hours" },
+  { image: "/assets/cushion-mug-combo.jpeg", eyebrow: "Make Every Corner Feel Like", line1: "Home with", line2: "Photo Cushions", sub: "Soft, washable covers with your favourite faces" },
+  { image: "/assets/hamper-box-opening.jpeg", eyebrow: "Surprise Someone With", line1: "Curated", line2: "Gift Hampers", sub: "Gift-wrapped on request for birthdays and anniversaries" },
 ];
 
 // Each slot shows its own products underneath the category strip.

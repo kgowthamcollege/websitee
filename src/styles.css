@@ -192,6 +192,11 @@ button{font-family:inherit;cursor:pointer;}
 .as-footer .as-logo{color:#fff;font-size:18px;margin-bottom:10px;}
 .as-admin-link a{color:var(--as-gold);}
 
+.as-bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:250;background:rgba(250,246,239,0.97);backdrop-filter:blur(14px);border-top:1px solid var(--as-cream-3);padding:8px 0;display:flex;justify-content:space-around;}
+.as-bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 12px;border:none;background:none;font-size:19px;color:var(--as-ink-soft);position:relative;}
+.as-bnav-item span{font-size:10px;font-weight:600;}
+.as-bnav-badge{position:absolute;top:-2px;right:4px;background:var(--as-coral);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
 .as-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:300;}
 .as-cart-drawer{position:fixed;top:0;right:-380px;width:360px;max-width:90vw;height:100vh;background:var(--as-cream);z-index:301;transition:right .35s ease;display:flex;flex-direction:column;}
 .as-cart-drawer.open{right:0;}
