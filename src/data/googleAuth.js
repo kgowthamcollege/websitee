@@ -1,16 +1,35 @@
-import { GoogleAuthProvider, linkWithPopup, signInWithCredential, signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, linkWithCredential, linkWithPopup, signInWithCredential, signInWithPopup } from "firebase/auth";
 import { Capacitor } from "@capacitor/core";
 import { auth } from "../firebase";
 
 // Inside the Android app, Google blocks its sign-in popup, so we use the phone's own
 // Google sign-in and hand the result to Firebase. The website keeps using the popup.
-async function signInWithGoogleNative() {
+//
+// Android has two account pickers. The newer one (Credential Manager) fails on some phones, and
+// reports some setup problems as if the person had cancelled. The older one works on those phones
+// and gives a clear error code, so it is used when the newer one fails, and on the next try after
+// the newer one was closed.
+let useOlderPicker = false;
+
+async function pickGoogleAccount(FirebaseAuthentication) {
+  if (!useOlderPicker) {
+    try {
+      return await FirebaseAuthentication.signInWithGoogle();
+    } catch (error) {
+      useOlderPicker = true;
+      if (isNativeCancel(error)) throw error;
+      console.warn("Google account picker failed, trying the older one:", error);
+    }
+  }
+  return FirebaseAuthentication.signInWithGoogle({ useCredentialManager: false });
+}
+
+async function nativeGoogleCredential() {
   const { FirebaseAuthentication } = await import("@capacitor-firebase/authentication");
-  const result = await FirebaseAuthentication.signInWithGoogle();
+  const result = await pickGoogleAccount(FirebaseAuthentication);
   const idToken = result.credential?.idToken;
   if (!idToken) throw Object.assign(new Error("Google sign-in did not return an account."), { code: "auth/native-no-token" });
-  const signedIn = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken));
-  return signedIn.user;
+  return GoogleAuthProvider.credential(idToken);
 }
 
 // The native sign-in reports a closed account picker differently from the web popup.
@@ -29,7 +48,7 @@ function popupProvider() {
 
 // Signs in with Google and returns the Firebase user.
 export async function signInWithGoogle() {
-  if (Capacitor.isNativePlatform()) return signInWithGoogleNative();
+  if (Capacitor.isNativePlatform()) return (await signInWithCredential(auth, await nativeGoogleCredential())).user;
   const result = await signInWithPopup(auth, popupProvider());
   return result.user;
 }
@@ -38,7 +57,9 @@ export async function signInWithGoogle() {
 export async function linkGoogleToCurrentUser() {
   const user = auth.currentUser;
   if (!user) throw new Error("Sign in first.");
-  const result = await linkWithPopup(user, popupProvider());
+  const result = Capacitor.isNativePlatform()
+    ? await linkWithCredential(user, await nativeGoogleCredential())
+    : await linkWithPopup(user, popupProvider());
   return result.user;
 }
 
@@ -54,8 +75,11 @@ export function isGoogleCancel(error) {
 
 export function googleErrorMessage(error) {
   // Android app: code 10 / DEVELOPER_ERROR means this build's SHA-1 fingerprint isn't registered in Firebase.
-  if (Capacitor.isNativePlatform() && /developer_error|\b10\b/i.test(`${error?.code || ""} ${error?.message || ""}`)) {
+  if (Capacitor.isNativePlatform() && /developer_error|developer console|\b10\b/i.test(`${error?.code || ""} ${error?.message || ""}`)) {
     return "Google sign-in isn't set up for this app build yet. Add the app's SHA-1 fingerprint in Firebase Console > Project settings > Your apps > Android, then download google-services.json again.";
+  }
+  if (Capacitor.isNativePlatform() && (error?.code === "auth/network-request-failed" || /^7:/.test(error?.message || ""))) {
+    return "Google sign-in couldn't connect. Check your internet connection and try again.";
   }
   switch (error?.code) {
     case "auth/unauthorized-domain":
