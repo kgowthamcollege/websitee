@@ -1,6 +1,79 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { currency } from "../data/constants";
 import { galleryCategoryNames } from "../pages/Gallery";
+import { BellIcon, CartIcon, ChatIcon, GiftIcon, HomeIcon, ImageIcon, RupeeIcon } from "./Icons";
+
+const PAGE_ICONS = { overview: HomeIcon, orders: CartIcon, products: GiftIcon, gallery: ImageIcon, enquiries: ChatIcon, notifications: BellIcon };
+
+// A number that counts up to its value, and on to the new one when it changes.
+function CountUp({ value, format = String }) {
+  const [shown, setShown] = useState(0);
+  const shownRef = useRef(0);
+  useEffect(() => {
+    const show = (n) => {
+      shownRef.current = n;
+      setShown(n);
+    };
+    const from = shownRef.current;
+    if (from === value || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      show(value);
+      return undefined;
+    }
+    const start = performance.now();
+    let frame;
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 900));
+      show(t === 1 ? value : Math.round(from + (value - from) * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return format(shown);
+}
+
+// The page menu, with a highlight that slides to the chosen page.
+function AdminNav({ items, page, onSelect }) {
+  const navRef = useRef(null);
+  const [marker, setMarker] = useState(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const place = () => {
+      const button = nav.querySelector(".active");
+      if (button) setMarker({ width: button.offsetWidth, height: button.offsetHeight, transform: `translate(${button.offsetLeft}px, ${button.offsetTop}px)` });
+    };
+    place();
+    // Again when the menu or a button changes size (rotation, fonts loading, a longer count).
+    const observer = new ResizeObserver(place);
+    [nav, ...nav.querySelectorAll("button")].forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [page, items.length]);
+
+  // On phones the menu scrolls sideways: keep the chosen page in view.
+  useEffect(() => {
+    const nav = navRef.current;
+    const button = nav.querySelector(".active");
+    if (button) nav.scrollTo({ left: button.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2, behavior: "smooth" });
+  }, [page]);
+
+  return (
+    <nav className="as-admin-nav" aria-label="Admin pages" ref={navRef}>
+      {marker && <span className="as-admin-nav-marker" style={marker} aria-hidden="true" />}
+      {items.map(([id, label, count]) => {
+        const Icon = PAGE_ICONS[id];
+        return (
+          <button key={id} className={page === id ? "active" : ""} aria-current={page === id ? "page" : undefined} onClick={() => onSelect(id)}>
+            <Icon size={18} />
+            <span>{label}</span>
+            {/* The key replays the pop when a new order or enquiry arrives. */}
+            {count !== undefined && <span key={count} className="as-admin-count">{count}</span>}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
 
 // Admin: send an offer or announcement as a notification to everyone who allowed notifications.
 const OFFER_LINKS = [
@@ -429,7 +502,7 @@ export default function AdminPanel({
   return (
     <div className="as-admin-screen">
       {!unlocked ? (
-        <div className="as-admin-login-box">
+        <div className={`as-admin-login-box${error ? " is-error" : ""}`}>
           {onClose && <button className="as-admin-back" onClick={onClose}>Back to store</button>}
           <h3>Admin Access</h3>
           <p>Sign in with your authorized admin account.</p>
@@ -468,28 +541,28 @@ export default function AdminPanel({
             <div className="as-admin-brand">Amman <span>Studios</span><small>Admin</small></div>
             <div className="as-admin-top-actions">
               {onLinkGoogle && !googleLinked && (
-                <button onClick={onLinkGoogle} title="Let this admin account also sign in with Google">Link Google sign-in</button>
+                <button onClick={onLinkGoogle} title="Let this admin account also sign in with Google">Link Google<span className="as-admin-wide"> sign-in</span></button>
               )}
-              {onClose && <button onClick={onClose}>Back to store</button>}
+              {onClose && <button onClick={onClose} aria-label="Back to store"><span className="as-admin-wide">Back to </span><span className="as-admin-store">store</span></button>}
               <button onClick={onSignOut}>Sign out</button>
             </div>
           </header>
           <div className="as-admin-layout">
-            <nav className="as-admin-nav" aria-label="Admin pages">
-              {[
+            <AdminNav
+              page={page}
+              onSelect={(id) => { setPage(id); document.querySelector(".as-admin-screen")?.scrollTo({ top: 0, behavior: "instant" }); }}
+              items={[
                 ["overview", "Overview"],
                 ["orders", "Orders", orders.length],
                 ["products", "Products", products.length],
                 ["gallery", "Gallery", galleryPhotos.length],
                 ["enquiries", "Enquiries", inquiries.length],
                 ...(onGetPushStatus ? [["notifications", "Notifications"]] : []),
-              ].map(([id, label, count]) => (
-                <button key={id} className={page === id ? "active" : ""} onClick={() => setPage(id)}>
-                  <span>{label}</span>{count !== undefined && <span>{count}</span>}
-                </button>
-              ))}
-            </nav>
+              ]}
+            />
             <main className="as-admin-content">
+              {/* A new key per page replays the entrance animation. */}
+              <div className="as-admin-page" key={page}>
               <div className="as-admin-page-heading">
                 <p className="as-eyebrow">Store management</p>
                 <h1>{{ overview: "Overview", orders: "Orders", products: "Products", gallery: "Photo gallery", enquiries: "Enquiries", notifications: "Notification settings" }[page]}</h1>
@@ -498,9 +571,9 @@ export default function AdminPanel({
               {page === "overview" && (
                 <>
                   <div className="as-admin-stats">
-                    <div className="as-admin-stat"><div className="as-num">{orders.length}</div><div className="as-lbl">Orders</div></div>
-                    <div className="as-admin-stat"><div className="as-num">{currency(orders.reduce((total, order) => total + (order.total || 0), 0))}</div><div className="as-lbl">Total revenue</div></div>
-                    <div className="as-admin-stat"><div className="as-num">{inquiries.length}</div><div className="as-lbl">Enquiries</div></div>
+                    <div className="as-admin-stat"><i><CartIcon size={20} /></i><div className="as-num"><CountUp value={orders.length} /></div><div className="as-lbl">Orders</div></div>
+                    <div className="as-admin-stat"><i><RupeeIcon size={20} /></i><div className="as-num"><CountUp value={orders.reduce((total, order) => total + (order.total || 0), 0)} format={currency} /></div><div className="as-lbl">Total revenue</div></div>
+                    <div className="as-admin-stat"><i><ChatIcon size={20} /></i><div className="as-num"><CountUp value={inquiries.length} /></div><div className="as-lbl">Enquiries</div></div>
                   </div>
                   <div className="as-admin-overview-links">
                     <button onClick={() => setPage("orders")}><strong>Recent orders</strong><span>View and review customer orders</span><b>{orders.length} total →</b></button>
@@ -520,7 +593,7 @@ export default function AdminPanel({
                       <div className="as-admin-record-top">
                         <strong>{order.customer?.name || order.method}</strong>
                         <span className="as-admin-record-right">
-                          <span className={`ap-status ap-status-${tracking[order.id]?.status || "placed"}`}>{statusLabel(tracking[order.id]?.status || "placed")}</span>
+                          <span key={tracking[order.id]?.status || "placed"} className={`ap-status ap-status-${tracking[order.id]?.status || "placed"}`}>{statusLabel(tracking[order.id]?.status || "placed")}</span>
                           <strong>{currency(order.total || 0)}</strong>
                         </span>
                       </div>
@@ -626,6 +699,7 @@ export default function AdminPanel({
               )}
 
               {message && <div className="as-admin-error">{message}</div>}
+              </div>
             </main>
           </div>
         </div>
