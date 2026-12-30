@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Download the Amman Studios Gifts app for Android." />
+  <meta name="theme-color" content="#FBF3EE" />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <title>Get the app — Amman Studios Gifts</title>
+  <!-- The printed QR codes open /app, so keep this address working. Once the app is on the Play
+       Store, point the download button there instead; the QR codes stay the same. -->
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 32px 20px; color: #1C1917; line-height: 1.55;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #FBF3EE;
+    }
+    main { width: 100%; max-width: 400px; text-align: center; }
+    .logo { display: block; width: 150px; height: auto; margin: 0 auto 22px; }
+    h1 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 31px; line-height: 1.15; }
+    p { margin: 0; color: #57534E; }
+    .btn { display: block; margin: 24px 0 10px; padding: 15px 24px; border-radius: 12px; background: #C84B30; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
+    .btn:hover { background: #A93D25; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid #1C1917; outline-offset: 3px; }
+    .small { font-size: 14px; }
+    .steps { margin: 26px 0; padding: 20px 20px 20px 42px; border-radius: 16px; background: #fff; text-align: left; font-size: 15px; }
+    .steps li + li { margin-top: 10px; }
+    a { color: #A93D25; }
+    .ios-only, .ios .android-only { display: none; }
+    .ios .ios-only { display: block; }
+  </style>
+  <script>
+    // iPads report themselves as Macs, but Macs have no touch screen.
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+      document.documentElement.classList.add("ios");
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/assets/logo-full.png" alt="Amman Studios Gifts" />
+    <h1>Get our app</h1>
+    <div class="android-only">
+      <p>Order personalised photo gifts and track them from your phone.</p>
+      <a class="btn" href="/downloads/amman-studios-gifts.apk" download>Download for Android</a>
+      <p class="small">Free, about 11 MB</p>
+      <ol class="steps">
+        <li>Tap <strong>Download for Android</strong>. If nothing happens, open this page in Chrome.</li>
+        <li>Open the downloaded file.</li>
+        <li>If your phone asks, allow your browser to install apps, then tap <strong>Install</strong>.</li>
+      </ol>
+    </div>
+    <div class="ios-only">
+      <p>Our app is only for Android phones right now. On iPhone and iPad you can order everything on our website.</p>
+      <a class="btn" href="/">Shop on our website</a>
+    </div>
+    <p class="small android-only"><a href="/">Continue on the website instead</a></p>
+  </main>
+</body>
+</html>

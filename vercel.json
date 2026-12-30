@@ -5,8 +5,18 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/admin", "destination": "/" },
+    { "source": "/app", "destination": "/app.html" },
     { "source": "/privacy", "destination": "/" },
     { "source": "/track", "destination": "/" },
     { "source": "/track/:orderId", "destination": "/" }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/(.*).apk",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
   ]
 }
