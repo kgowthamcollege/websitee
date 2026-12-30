@@ -52,6 +52,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "321976624558-8qpl3dd50cu20f47bq5qfsoi79flt460.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.amman.gifts.admin",
+            "certificate_hash": "7413f9827d4ac8d404915ef62fb34d0e250e6944"
+          }
+        },
+        {
           "client_id": "321976624558-hs2vhlhkfc8a77vlablhth4fm3a19v1c.apps.googleusercontent.com",
           "client_type": 3
         }
